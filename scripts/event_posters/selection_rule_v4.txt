@@ -1,0 +1,20 @@
+Written on 2026-12-08, before synthetic-v4 was trained or any model was scored on the artwork posters.
+
+synthetic-v4: 6,000 event posters, 2,000 notices, 8,000 varied posters, 10,000 posters lettered over
+AI-painted artwork (generate.py --art), 30 copies each of the 17 real training posters, and about 2,200
+replay rows (replay.py: the untrained model's own answers to GSM8K, TextVQA and VQAv2 train questions).
+Batch 16 for 1,500 steps, the same length as synthetic-v3. It replaces synthetic-v3 only if all of
+these hold:
+1. Event posters (score.py --seed 100 --n 500): field_accuracy at least 0.9940, and
+   invented_rate_on_absent_fields at most 0.005.
+2. Notices (--notices --seed 100 --n 200): invented_rate_on_absent_fields at most 0.005.
+3. Varied posters (--varied --seed 100 --n 500): field_accuracy at most 0.003 below synthetic-v3's.
+4. Artwork posters (--art --seed 100 --n 500): its share of wrong fields is at most two thirds of
+   synthetic-v3's, or its field_accuracy is at least 0.995 and not below synthetic-v3's.
+5. General skills (regression.py): on textvqa, vqav2, mmlu and gsm8k_fresh each, at most 0.03 below the
+   untrained model on the same questions.
+
+Not used to choose, only reported: eval seeds 0-2, the 19 real test posters and the AI-made sets. The 17
+real posters synthetic-v4 trains on are no longer a test of it. The artwork and the large second name
+under a title answer synthetic-v3's mistake on one of the participant's two photographed posters, so
+those two are not unseen tests either. The 19 real test posters were not consulted.

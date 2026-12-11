@@ -1,0 +1,2035 @@
+✓ Initialized. View run at
+https://modal.com/apps/tomdacatto/main/ap-dhaorcehdUJnwyEzmNMwJx
+✓ Created objects.
+├── ✓ Uploaded
+│   C:\Users\user\Documents\whitecircle\halo-private\scripts\event_pos
+│   ters\modal_train.py
+├── ✓ Uploaded
+│   C:\Users\user\Documents\whitecircle\halo-private\examples\sft\qwen
+│   3
+├── ✓ Uploaded
+│   C:\Users\user\Documents\whitecircle\halo-private\scripts\event_pos
+│   ters
+├── ✓ Created Function train.
+├── ✓ Created Function merge.
+├── ✓ Created Function make_data.
+└── ✓ Created Function fetch_model.
+Hint: The `hf-cli` skill is not installed. Run `hf skills add -g` to teach your AI agents how to use the `hf` CLI.
+✓ Downloaded
+  path: /__modal/volumes/vo-1yPiD8CnhaHWrVZcYirdbP/hf/hub/models--Qwen--Qwen3-VL-2B-Instruct/snapshots/89644892e4d85e24eaac8bacfd4f463576704203
+/usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+/usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing_kwargs` is deprecated and will be removed in v6. Use `activation_checkpointing_kwargs` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+[INFO|training_args.py:1845] 2026-12-08 17:35:48,726 >> PyTorch: setting up devices
+/usr/local/lib/python3.12/dist-packages/transformers/hf_argparser.py:380: FutureWarning: `pad_token` is deprecated and will be removed in v2.0.0. Set `tokenizer.pad_token` directly and pass it as `processing_class` to the trainer instead.
+  obj = dtype(**inputs)
+12/08/2026 17:35:48 - INFO - halo.runtime.filesystem - Shared-filesystem scope: {'DIST_SHARED_FILESYSTEM': 'shared', 'DIST_INPUT_SHARED_FILESYSTEM': 'shared', 'DIST_OUTPUT_SHARED_FILESYSTEM': 'shared'} (set DIST_SHARED_FILESYSTEM=0 for per-node local storage).
+[INFO|hub.py:454] 2026-12-08 17:35:49,023 >> Offline mode: forcing local_files_only=True
+[INFO|configuration_utils.py:1037] 2026-12-08 17:35:49,189 >> loading configuration file config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3-VL-2B-Instruct/snapshots/89644892e4d85e24eaac8bacfd4f463576704203/config.json
+[INFO|configuration_utils.py:1109] 2026-12-08 17:35:49,193 >> Model config Qwen3VLConfig {
+  "architectures": [
+    "Qwen3VLForConditionalGeneration"
+  ],
+  "image_token_id": 151655,
+  "model_type": "qwen3_vl",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "bos_token_id": 151643,
+    "dtype": "bfloat16",
+    "eos_token_id": 151645,
+    "head_dim": 128,
+    "hidden_act": "silu",
+    "hidden_size": 2048,
+    "initializer_range": 0.02,
+    "intermediate_size": 6144,
+    "max_position_embeddings": 262144,
+    "model_type": "qwen3_vl_text",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 28,
+    "num_key_value_heads": 8,
+    "pad_token_id": null,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "mrope_interleaved": true,
+      "mrope_section": [
+        24,
+        20,
+        20
+      ],
+      "rope_theta": 5000000,
+      "rope_type": "default"
+    },
+    "tie_word_embeddings": true,
+    "use_cache": true,
+    "vocab_size": 151936
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "video_token_id": 151656,
+  "vision_config": {
+    "deepstack_visual_indexes": [
+      5,
+      11,
+      17
+    ],
+    "depth": 24,
+    "hidden_act": "gelu_pytorch_tanh",
+    "hidden_size": 1024,
+    "in_channels": 3,
+    "initializer_range": 0.02,
+    "intermediate_size": 4096,
+    "model_type": "qwen3_vl_vision",
+    "num_heads": 16,
+    "num_position_embeddings": 2304,
+    "out_hidden_size": 2048,
+    "patch_size": 16,
+    "rope_parameters": {
+      "rope_theta": 10000.0,
+      "rope_type": "axial"
+    },
+    "spatial_merge_size": 2,
+    "temporal_patch_size": 2
+  },
+  "vision_end_token_id": 151653,
+  "vision_start_token_id": 151652
+}
+12/08/2026 17:35:49 - INFO - halo.distributed.parallelism_config - ============================================================
+PARALLELISM: DATA PARALLEL
+  World: 1 (1 nodes × 1 GPUs)
+  Data parallel: 1 distinct batches
+  Gradient sync: 1 ranks
+============================================================
+12/08/2026 17:35:49 - INFO - halo.data.pipeline.coordinated_map - [loading dataset /mnt/halo/data/event_posters/v4/train.parquet] Main (rank 0)...
+12/08/2026 17:35:49 - INFO - halo.data.sources.loading - Loading dataset from local file: /mnt/halo/data/event_posters/v4/train.parquet
+12/08/2026 17:35:49 - INFO - halo.data.pipeline.coordinated_map - [loading dataset /mnt/halo/data/event_posters/v4/train.parquet] Main (rank 0) completed
+12/08/2026 17:35:50 - INFO - halo.data.pipeline.coordinated_map - [loading dataset /mnt/halo/data/event_posters/v4/notices_train.parquet] Main (rank 0)...
+12/08/2026 17:35:50 - INFO - halo.data.sources.loading - Loading dataset from local file: /mnt/halo/data/event_posters/v4/notices_train.parquet
+12/08/2026 17:35:51 - INFO - halo.data.pipeline.coordinated_map - [loading dataset /mnt/halo/data/event_posters/v4/notices_train.parquet] Main (rank 0) completed
+12/08/2026 17:35:51 - INFO - halo.data.pipeline.coordinated_map - [loading dataset /mnt/halo/data/event_posters/v4/varied_train.parquet] Main (rank 0)...
+12/08/2026 17:35:51 - INFO - halo.data.sources.loading - Loading dataset from local file: /mnt/halo/data/event_posters/v4/varied_train.parquet
+12/08/2026 17:35:51 - INFO - halo.data.pipeline.coordinated_map - [loading dataset /mnt/halo/data/event_posters/v4/varied_train.parquet] Main (rank 0) completed
+12/08/2026 17:35:51 - INFO - halo.data.pipeline.coordinated_map - [loading dataset /mnt/halo/data/event_posters/v4/art_train.parquet] Main (rank 0)...
+12/08/2026 17:35:51 - INFO - halo.data.sources.loading - Loading dataset from local file: /mnt/halo/data/event_posters/v4/art_train.parquet
+12/08/2026 17:35:53 - INFO - halo.data.pipeline.coordinated_map - [loading dataset /mnt/halo/data/event_posters/v4/art_train.parquet] Main (rank 0) completed
+12/08/2026 17:35:53 - INFO - halo.data.pipeline.coordinated_map - [loading dataset /mnt/halo/data/event_posters/real_train.parquet] Main (rank 0)...
+12/08/2026 17:35:53 - INFO - halo.data.sources.loading - Loading dataset from local file: /mnt/halo/data/event_posters/real_train.parquet
+12/08/2026 17:35:55 - INFO - halo.data.pipeline.coordinated_map - [loading dataset /mnt/halo/data/event_posters/real_train.parquet] Main (rank 0) completed
+12/08/2026 17:35:55 - INFO - halo.data.pipeline.coordinated_map - [loading dataset /mnt/halo/data/event_posters/replay_train.parquet] Main (rank 0)...
+12/08/2026 17:35:55 - INFO - halo.data.sources.loading - Loading dataset from local file: /mnt/halo/data/event_posters/replay_train.parquet
+12/08/2026 17:35:55 - INFO - halo.data.pipeline.coordinated_map - [loading dataset /mnt/halo/data/event_posters/replay_train.parquet] Main (rank 0) completed
+12/08/2026 17:35:55 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty texts (train))] Main (rank 0)...
+12/08/2026 17:35:55 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty texts (train))] Main (rank 0) completed
+12/08/2026 17:35:55 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty texts (train))] Main (rank 0)...
+12/08/2026 17:35:55 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty texts (train))] Main (rank 0) completed
+12/08/2026 17:35:55 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty texts (train))] Main (rank 0)...
+12/08/2026 17:35:56 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty texts (train))] Main (rank 0) completed
+12/08/2026 17:35:56 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty texts (train))] Main (rank 0)...
+12/08/2026 17:35:56 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty texts (train))] Main (rank 0) completed
+12/08/2026 17:35:56 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty texts (train))] Main (rank 0)...
+12/08/2026 17:35:56 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty texts (train))] Main (rank 0) completed
+12/08/2026 17:35:56 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty texts (train))] Main (rank 0)...
+12/08/2026 17:35:56 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty texts (train))] Main (rank 0) completed
+12/08/2026 17:35:56 - INFO - halo.data.sources.corpus - Normalizing dataset schemas before concatenation...
+12/08/2026 17:35:56 - INFO - halo.data.sources.corpus - Concatenating 6 training datasets
+12/08/2026 17:35:56 - WARNING - halo.data.sources.corpus - Dataset /mnt/halo/data/event_posters/v4/train.parquet, /mnt/halo/data/event_posters/v4/notices_train.parquet, /mnt/halo/data/event_posters/v4/varied_train.parquet, /mnt/halo/data/event_posters/v4/art_train.parquet, /mnt/halo/data/event_posters/real_train.parquet, /mnt/halo/data/event_posters/replay_train.parquet has no test split, using first 100 samples as test
+12/08/2026 17:35:56 - INFO - halo.data.sources.loading - Training data after schema normalization: 28596
+12/08/2026 17:35:56 - INFO - halo.data.sources.loading - Columns in training dataset: ['images', 'texts', 'layout', 'photo']
+12/08/2026 17:35:56 - INFO - halo.data.sources.loading - Test data after schema normalization: 100
+12/08/2026 17:35:56 - INFO - halo.data.sources.loading - Columns in test dataset: ['images', 'texts', 'layout', 'photo']
+[INFO|hub.py:454] 2026-12-08 17:35:56,093 >> Offline mode: forcing local_files_only=True
+[INFO|configuration_utils.py:1037] 2026-12-08 17:35:56,094 >> loading configuration file config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3-VL-2B-Instruct/snapshots/89644892e4d85e24eaac8bacfd4f463576704203/config.json
+[INFO|configuration_utils.py:1109] 2026-12-08 17:35:56,097 >> Model config Qwen3VLConfig {
+  "architectures": [
+    "Qwen3VLForConditionalGeneration"
+  ],
+  "image_token_id": 151655,
+  "model_type": "qwen3_vl",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "bos_token_id": 151643,
+    "dtype": "bfloat16",
+    "eos_token_id": 151645,
+    "head_dim": 128,
+    "hidden_act": "silu",
+    "hidden_size": 2048,
+    "initializer_range": 0.02,
+    "intermediate_size": 6144,
+    "max_position_embeddings": 262144,
+    "model_type": "qwen3_vl_text",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 28,
+    "num_key_value_heads": 8,
+    "pad_token_id": null,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "mrope_interleaved": true,
+      "mrope_section": [
+        24,
+        20,
+        20
+      ],
+      "rope_theta": 5000000,
+      "rope_type": "default"
+    },
+    "tie_word_embeddings": true,
+    "use_cache": true,
+    "vocab_size": 151936
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "video_token_id": 151656,
+  "vision_config": {
+    "deepstack_visual_indexes": [
+      5,
+      11,
+      17
+    ],
+    "depth": 24,
+    "hidden_act": "gelu_pytorch_tanh",
+    "hidden_size": 1024,
+    "in_channels": 3,
+    "initializer_range": 0.02,
+    "intermediate_size": 4096,
+    "model_type": "qwen3_vl_vision",
+    "num_heads": 16,
+    "num_position_embeddings": 2304,
+    "out_hidden_size": 2048,
+    "patch_size": 16,
+    "rope_parameters": {
+      "rope_theta": 10000.0,
+      "rope_type": "axial"
+    },
+    "spatial_merge_size": 2,
+    "temporal_patch_size": 2
+  },
+  "vision_end_token_id": 151653,
+  "vision_start_token_id": 151652
+}
+[INFO|hub.py:454] 2026-12-08 17:35:56,098 >> Offline mode: forcing local_files_only=True
+[INFO|hub.py:454] 2026-12-08 17:35:56,113 >> Offline mode: forcing local_files_only=True
+[INFO|image_processing_base.py:284] 2026-12-08 17:35:56,159 >> Offline mode: forcing local_files_only=True
+[INFO|image_processing_base.py:360] 2026-12-08 17:35:56,170 >> loading configuration file preprocessor_config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3-VL-2B-Instruct/snapshots/89644892e4d85e24eaac8bacfd4f463576704203/preprocessor_config.json
+[INFO|processing_utils.py:1339] 2026-12-08 17:35:56,172 >> Offline mode: forcing local_files_only=True
+[INFO|processing_utils.py:1513] 2026-12-08 17:35:56,602 >> loading configuration file processor_config.json from cache at None
+[INFO|image_processing_base.py:284] 2026-12-08 17:35:56,602 >> Offline mode: forcing local_files_only=True
+[INFO|image_processing_base.py:360] 2026-12-08 17:35:56,603 >> loading configuration file preprocessor_config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3-VL-2B-Instruct/snapshots/89644892e4d85e24eaac8bacfd4f463576704203/preprocessor_config.json
+[INFO|image_processing_base.py:284] 2026-12-08 17:35:56,607 >> Offline mode: forcing local_files_only=True
+[INFO|image_processing_base.py:360] 2026-12-08 17:35:56,608 >> loading configuration file preprocessor_config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3-VL-2B-Instruct/snapshots/89644892e4d85e24eaac8bacfd4f463576704203/preprocessor_config.json
+[INFO|image_processing_base.py:401] 2026-12-08 17:35:56,608 >> Image processor Qwen2VLImageProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": true,
+  "do_rescale": true,
+  "do_resize": true,
+  "image_mean": [
+    0.5,
+    0.5
+  ],
+  "image_processor_type": "Qwen2VLImageProcessor",
+  "image_std": [
+    0.5,
+    0.5
+  ],
+  "merge_size": 2,
+  "patch_size": 16,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098,
+  "size": {
+    "longest_edge": 16777216,
+    "shortest_edge": 65536
+  },
+  "temporal_patch_size": 2
+}
+[INFO|hub.py:454] 2026-12-08 17:35:56,608 >> Offline mode: forcing local_files_only=True
+[INFO|configuration_utils.py:1037] 2026-12-08 17:35:56,609 >> loading configuration file config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3-VL-2B-Instruct/snapshots/89644892e4d85e24eaac8bacfd4f463576704203/config.json
+[INFO|configuration_utils.py:1109] 2026-12-08 17:35:56,612 >> Model config Qwen3VLConfig {
+  "architectures": [
+    "Qwen3VLForConditionalGeneration"
+  ],
+  "image_token_id": 151655,
+  "model_type": "qwen3_vl",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "bos_token_id": 151643,
+    "dtype": "bfloat16",
+    "eos_token_id": 151645,
+    "head_dim": 128,
+    "hidden_act": "silu",
+    "hidden_size": 2048,
+    "initializer_range": 0.02,
+    "intermediate_size": 6144,
+    "max_position_embeddings": 262144,
+    "model_type": "qwen3_vl_text",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 28,
+    "num_key_value_heads": 8,
+    "pad_token_id": null,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "mrope_interleaved": true,
+      "mrope_section": [
+        24,
+        20,
+        20
+      ],
+      "rope_theta": 5000000,
+      "rope_type": "default"
+    },
+    "tie_word_embeddings": true,
+    "use_cache": true,
+    "vocab_size": 151936
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "video_token_id": 151656,
+  "vision_config": {
+    "deepstack_visual_indexes": [
+      5,
+      11,
+      17
+    ],
+    "depth": 24,
+    "hidden_act": "gelu_pytorch_tanh",
+    "hidden_size": 1024,
+    "in_channels": 3,
+    "initializer_range": 0.02,
+    "intermediate_size": 4096,
+    "model_type": "qwen3_vl_vision",
+    "num_heads": 16,
+    "num_position_embeddings": 2304,
+    "out_hidden_size": 2048,
+    "patch_size": 16,
+    "rope_parameters": {
+      "rope_theta": 10000.0,
+      "rope_type": "axial"
+    },
+    "spatial_merge_size": 2,
+    "temporal_patch_size": 2
+  },
+  "vision_end_token_id": 151653,
+  "vision_start_token_id": 151652
+}
+[INFO|hub.py:454] 2026-12-08 17:35:56,612 >> Offline mode: forcing local_files_only=True
+[INFO|tokenization_utils_base.py:1624] 2026-12-08 17:35:56,659 >> Offline mode: forcing local_files_only=True
+[INFO|video_processing_utils.py:339] 2026-12-08 17:35:57,084 >> Offline mode: forcing local_files_only=True
+[INFO|video_processing_utils.py:425] 2026-12-08 17:35:57,085 >> loading configuration file video_preprocessor_config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3-VL-2B-Instruct/snapshots/89644892e4d85e24eaac8bacfd4f463576704203/video_preprocessor_config.json
+[INFO|video_processing_utils.py:339] 2026-12-08 17:35:57,089 >> Offline mode: forcing local_files_only=True
+[INFO|video_processing_utils.py:425] 2026-12-08 17:35:57,090 >> loading configuration file video_preprocessor_config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3-VL-2B-Instruct/snapshots/89644892e4d85e24eaac8bacfd4f463576704203/video_preprocessor_config.json
+[INFO|video_processing_utils.py:466] 2026-12-08 17:35:57,090 >> Video processor Qwen3VLVideoProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": true,
+  "do_rescale": true,
+  "do_resize": true,
+  "do_sample_frames": true,
+  "fps": 2,
+  "image_mean": [
+    0.5,
+    0.5
+  ],
+  "image_std": [
+    0.5,
+    0.5
+  ],
+  "max_frames": 768,
+  "max_video_tokens": 768,
+  "merge_size": 2,
+  "min_frames": 4,
+  "patch_size": 16,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098,
+  "return_metadata": false,
+  "size": {
+    "longest_edge": 25165824,
+    "shortest_edge": 4096
+  },
+  "temporal_patch_size": 2,
+  "video_processor_type": "Qwen3VLVideoProcessor"
+}
+[INFO|processing_utils.py:1588] 2026-12-08 17:35:57,091 >> Processor Qwen3VLProcessor:
+- image_processor: Qwen2VLImageProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": true,
+  "do_rescale": true,
+  "do_resize": true,
+  "image_mean": [
+    0.5,
+    0.5
+  ],
+  "image_processor_type": "Qwen2VLImageProcessor",
+  "image_std": [
+    0.5,
+    0.5
+  ],
+  "merge_size": 2,
+  "patch_size": 16,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098,
+  "size": {
+    "longest_edge": 16777216,
+    "shortest_edge": 65536
+  },
+  "temporal_patch_size": 2
+}
+- tokenizer: Qwen2Tokenizer(name_or_path='Qwen/Qwen3-VL-2B-Instruct', vocab_size=151643, model_max_length=262144, padding_side='right', truncation_side='right', special_tokens={'eos_token': '<|im_end|>', 'pad_token': '<|endoftext|>'}, added_tokens_decoder={
+        151643: AddedToken("<|endoftext|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151644: AddedToken("<|im_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151645: AddedToken("<|im_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151646: AddedToken("<|object_ref_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151647: AddedToken("<|object_ref_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151648: AddedToken("<|box_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151649: AddedToken("<|box_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151650: AddedToken("<|quad_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151651: AddedToken("<|quad_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151652: AddedToken("<|vision_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151653: AddedToken("<|vision_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151654: AddedToken("<|vision_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151655: AddedToken("<|image_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151656: AddedToken("<|video_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151657: AddedToken("<tool_call>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151658: AddedToken("</tool_call>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151659: AddedToken("<|fim_prefix|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151660: AddedToken("<|fim_middle|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151661: AddedToken("<|fim_suffix|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151662: AddedToken("<|fim_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151663: AddedToken("<|repo_name|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151664: AddedToken("<|file_sep|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151665: AddedToken("<tool_response>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151666: AddedToken("</tool_response>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151667: AddedToken("<think>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151668: AddedToken("</think>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+})
+- video_processor: Qwen3VLVideoProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": true,
+  "do_rescale": true,
+  "do_resize": true,
+  "do_sample_frames": true,
+  "fps": 2,
+  "image_mean": [
+    0.5,
+    0.5
+  ],
+  "image_std": [
+    0.5,
+    0.5
+  ],
+  "max_frames": 768,
+  "max_video_tokens": 768,
+  "merge_size": 2,
+  "min_frames": 4,
+  "patch_size": 16,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098,
+  "return_metadata": false,
+  "size": {
+    "longest_edge": 25165824,
+    "shortest_edge": 4096
+  },
+  "temporal_patch_size": 2,
+  "video_processor_type": "Qwen3VLVideoProcessor"
+}
+{
+  "image_processor": {
+    "do_convert_rgb": true,
+    "do_normalize": true,
+    "do_rescale": true,
+    "do_resize": true,
+    "image_mean": [
+      0.5,
+      0.5
+    ],
+    "image_processor_type": "Qwen2VLImageProcessor",
+    "image_std": [
+      0.5,
+      0.5
+    ],
+    "merge_size": 2,
+    "patch_size": 16,
+    "resample": 3,
+    "rescale_factor": 0.00392156862745098,
+    "size": {
+      "longest_edge": 16777216,
+      "shortest_edge": 65536
+    },
+    "temporal_patch_size": 2
+  },
+  "processor_class": "Qwen3VLProcessor",
+  "video_processor": {
+    "do_convert_rgb": true,
+    "do_normalize": true,
+    "do_rescale": true,
+    "do_resize": true,
+    "do_sample_frames": true,
+    "fps": 2,
+    "image_mean": [
+      0.5,
+      0.5
+    ],
+    "image_std": [
+      0.5,
+      0.5
+    ],
+    "max_frames": 768,
+    "max_video_tokens": 768,
+    "merge_size": 2,
+    "min_frames": 4,
+    "patch_size": 16,
+    "resample": 3,
+    "rescale_factor": 0.00392156862745098,
+    "return_metadata": false,
+    "size": {
+      "longest_edge": 25165824,
+      "shortest_edge": 4096
+    },
+    "temporal_patch_size": 2,
+    "video_processor_type": "Qwen3VLVideoProcessor"
+  }
+}
+[INFO|hub.py:454] 2026-12-08 17:35:57,092 >> Offline mode: forcing local_files_only=True
+[INFO|configuration_utils.py:1037] 2026-12-08 17:35:57,092 >> loading configuration file config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3-VL-2B-Instruct/snapshots/89644892e4d85e24eaac8bacfd4f463576704203/config.json
+[INFO|configuration_utils.py:1109] 2026-12-08 17:35:57,096 >> Model config Qwen3VLConfig {
+  "architectures": [
+    "Qwen3VLForConditionalGeneration"
+  ],
+  "image_token_id": 151655,
+  "model_type": "qwen3_vl",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "bos_token_id": 151643,
+    "dtype": "bfloat16",
+    "eos_token_id": 151645,
+    "head_dim": 128,
+    "hidden_act": "silu",
+    "hidden_size": 2048,
+    "initializer_range": 0.02,
+    "intermediate_size": 6144,
+    "max_position_embeddings": 262144,
+    "model_type": "qwen3_vl_text",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 28,
+    "num_key_value_heads": 8,
+    "pad_token_id": null,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "mrope_interleaved": true,
+      "mrope_section": [
+        24,
+        20,
+        20
+      ],
+      "rope_theta": 5000000,
+      "rope_type": "default"
+    },
+    "tie_word_embeddings": true,
+    "use_cache": true,
+    "vocab_size": 151936
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "video_token_id": 151656,
+  "vision_config": {
+    "deepstack_visual_indexes": [
+      5,
+      11,
+      17
+    ],
+    "depth": 24,
+    "hidden_act": "gelu_pytorch_tanh",
+    "hidden_size": 1024,
+    "in_channels": 3,
+    "initializer_range": 0.02,
+    "intermediate_size": 4096,
+    "model_type": "qwen3_vl_vision",
+    "num_heads": 16,
+    "num_position_embeddings": 2304,
+    "out_hidden_size": 2048,
+    "patch_size": 16,
+    "rope_parameters": {
+      "rope_theta": 10000.0,
+      "rope_type": "axial"
+    },
+    "spatial_merge_size": 2,
+    "temporal_patch_size": 2
+  },
+  "vision_end_token_id": 151653,
+  "vision_start_token_id": 151652
+}
+12/08/2026 17:35:57 - WARNING - halo.models.attention.backend_setup - cuDNN SDPA is off on this SM 9.0 GPU: cuDNN 9.19.0 returns NaN in the query gradient of a masked call at a key length 64 mod 128 (pytorch/pytorch#196678), which a padded batch hits as a skipped optimizer step. Masked SDPA calls run the mem-efficient kernel instead. cuDNN 9.26.0 lifts this.
+12/08/2026 17:35:57 - INFO - halo.model_loading.liger.dispatch - Applying Liger Kernel for qwen3_vl: {'rope': True, 'cross_entropy': True, 'fused_linear_cross_entropy': False, 'rms_norm': True, 'swiglu': False}
+12/08/2026 17:35:57 - INFO - halo.model_loading.liger.dispatch - ✓ Liger Kernel applied for qwen3_vl
+[INFO|hub.py:454] 2026-12-08 17:35:57,120 >> Offline mode: forcing local_files_only=True
+[INFO|configuration_utils.py:1037] 2026-12-08 17:35:57,121 >> loading configuration file config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3-VL-2B-Instruct/snapshots/89644892e4d85e24eaac8bacfd4f463576704203/config.json
+[INFO|configuration_utils.py:1109] 2026-12-08 17:35:57,124 >> Model config Qwen3VLConfig {
+  "architectures": [
+    "Qwen3VLForConditionalGeneration"
+  ],
+  "image_token_id": 151655,
+  "model_type": "qwen3_vl",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "bos_token_id": 151643,
+    "dtype": "bfloat16",
+    "eos_token_id": 151645,
+    "head_dim": 128,
+    "hidden_act": "silu",
+    "hidden_size": 2048,
+    "initializer_range": 0.02,
+    "intermediate_size": 6144,
+    "max_position_embeddings": 262144,
+    "model_type": "qwen3_vl_text",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 28,
+    "num_key_value_heads": 8,
+    "pad_token_id": null,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "mrope_interleaved": true,
+      "mrope_section": [
+        24,
+        20,
+        20
+      ],
+      "rope_theta": 5000000,
+      "rope_type": "default"
+    },
+    "tie_word_embeddings": true,
+    "use_cache": true,
+    "vocab_size": 151936
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "video_token_id": 151656,
+  "vision_config": {
+    "deepstack_visual_indexes": [
+      5,
+      11,
+      17
+    ],
+    "depth": 24,
+    "hidden_act": "gelu_pytorch_tanh",
+    "hidden_size": 1024,
+    "in_channels": 3,
+    "initializer_range": 0.02,
+    "intermediate_size": 4096,
+    "model_type": "qwen3_vl_vision",
+    "num_heads": 16,
+    "num_position_embeddings": 2304,
+    "out_hidden_size": 2048,
+    "patch_size": 16,
+    "rope_parameters": {
+      "rope_theta": 10000.0,
+      "rope_type": "axial"
+    },
+    "spatial_merge_size": 2,
+    "temporal_patch_size": 2
+  },
+  "vision_end_token_id": 151653,
+  "vision_start_token_id": 151652
+}
+[INFO|hub.py:454] 2026-12-08 17:35:57,124 >> Offline mode: forcing local_files_only=True
+[INFO|tokenization_utils_base.py:1624] 2026-12-08 17:35:57,125 >> Offline mode: forcing local_files_only=True
+[INFO|hub.py:454] 2026-12-08 17:35:57,410 >> Offline mode: forcing local_files_only=True
+[INFO|modeling_utils.py:764] 2026-12-08 17:35:57,411 >> loading weights file model.safetensors from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3-VL-2B-Instruct/snapshots/89644892e4d85e24eaac8bacfd4f463576704203/model.safetensors
+[INFO|configuration_utils.py:1154] 2026-12-08 17:35:57,413 >> Generate config GenerationConfig {
+  "output_attentions": false,
+  "output_hidden_states": false
+}
+[INFO|configuration_utils.py:1110] 2026-12-08 17:35:59,111 >> loading configuration file generation_config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3-VL-2B-Instruct/snapshots/89644892e4d85e24eaac8bacfd4f463576704203/generation_config.json
+[INFO|configuration_utils.py:1154] 2026-12-08 17:35:59,112 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "do_sample": true,
+  "eos_token_id": [
+    151645,
+    151643
+  ],
+  "pad_token_id": 151643,
+  "repetition_penalty": 1.0,
+  "temperature": 0.7,
+  "top_k": 20,
+  "top_p": 0.8
+}
+12/08/2026 17:35:59 - INFO - halo.model_loading.buffer_repair - Fixed 2 rotary embedding inv_freq buffer(s) to float32
+12/08/2026 17:35:59 - INFO - halo.model_loading.parallel.loader - Model loaded with standard DDP
+12/08/2026 17:35:59 - INFO - halo.entrypoints.model_setup - Loaded VLM model: Qwen3VLForConditionalGeneration
+12/08/2026 17:35:59 - INFO - halo.entrypoints.model_setup - Tokenizer: Qwen2Tokenizer(name_or_path='Qwen/Qwen3-VL-2B-Instruct', vocab_size=151643, model_max_length=2048, padding_side='right', truncation_side='right', special_tokens={'eos_token': '<|im_end|>', 'pad_token': '<|endoftext|>'}, added_tokens_decoder={
+        151643: AddedToken("<|endoftext|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151644: AddedToken("<|im_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151645: AddedToken("<|im_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151646: AddedToken("<|object_ref_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151647: AddedToken("<|object_ref_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151648: AddedToken("<|box_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151649: AddedToken("<|box_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151650: AddedToken("<|quad_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151651: AddedToken("<|quad_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151652: AddedToken("<|vision_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151653: AddedToken("<|vision_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151654: AddedToken("<|vision_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151655: AddedToken("<|image_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151656: AddedToken("<|video_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151657: AddedToken("<tool_call>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151658: AddedToken("</tool_call>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151659: AddedToken("<|fim_prefix|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151660: AddedToken("<|fim_middle|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151661: AddedToken("<|fim_suffix|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151662: AddedToken("<|fim_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151663: AddedToken("<|repo_name|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151664: AddedToken("<|file_sep|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151665: AddedToken("<tool_response>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151666: AddedToken("</tool_response>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151667: AddedToken("<think>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151668: AddedToken("</think>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+})
+12/08/2026 17:35:59 - INFO - halo.entrypoints.model_setup - Model config: Qwen3VLConfig {
+  "_halo_liger_applied_config": {
+    "cross_entropy": true,
+    "fused_linear_cross_entropy": false,
+    "rms_norm": true,
+    "rope": true,
+    "swiglu": false
+  },
+  "_halo_sinks_reset": true,
+  "architectures": [
+    "Qwen3VLForConditionalGeneration"
+  ],
+  "dtype": "bfloat16",
+  "image_token_id": 151655,
+  "model_type": "qwen3_vl",
+  "text_config": {
+    "_halo_liger_applied_config": {
+      "cross_entropy": true,
+      "fused_linear_cross_entropy": false,
+      "rms_norm": true,
+      "rope": true,
+      "swiglu": false
+    },
+    "_halo_sinks_reset": true,
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "bos_token_id": 151643,
+    "dtype": "bfloat16",
+    "eos_token_id": 151645,
+    "head_dim": 128,
+    "hidden_act": "silu",
+    "hidden_size": 2048,
+    "initializer_range": 0.02,
+    "intermediate_size": 6144,
+    "max_position_embeddings": 262144,
+    "model_type": "qwen3_vl_text",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 28,
+    "num_key_value_heads": 8,
+    "pad_token_id": 151643,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "mrope_interleaved": true,
+      "mrope_section": [
+        24,
+        20,
+        20
+      ],
+      "rope_theta": 5000000,
+      "rope_type": "default"
+    },
+    "tie_word_embeddings": true,
+    "use_cache": true,
+    "vocab_size": 151936
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "video_token_id": 151656,
+  "vision_config": {
+    "deepstack_visual_indexes": [
+      5,
+      11,
+      17
+    ],
+    "depth": 24,
+    "dtype": "bfloat16",
+    "hidden_act": "gelu_pytorch_tanh",
+    "hidden_size": 1024,
+    "in_channels": 3,
+    "initializer_range": 0.02,
+    "intermediate_size": 4096,
+    "model_type": "qwen3_vl_vision",
+    "num_heads": 16,
+    "num_position_embeddings": 2304,
+    "out_hidden_size": 2048,
+    "patch_size": 16,
+    "rope_parameters": {
+      "rope_theta": 10000.0,
+      "rope_type": "axial"
+    },
+    "spatial_merge_size": 2,
+    "temporal_patch_size": 2
+  },
+  "vision_end_token_id": 151653,
+  "vision_start_token_id": 151652
+}
+12/08/2026 17:35:59 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing train/eval dataset)] Main (rank 0)...
+12/08/2026 17:35:59 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing train/eval dataset)] Main (rank 0) completed
+12/08/2026 17:35:59 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing train/eval dataset)] Main (rank 0)...
+12/08/2026 17:36:03 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing train/eval dataset)] Main (rank 0) completed
+12/08/2026 17:36:04 - INFO - halo.data.pipeline.coordinated_map - [filter operation (Dropping over-length VLM rows)] Main (rank 0)...
+12/08/2026 17:36:06 - INFO - halo.data.pipeline.coordinated_map - [filter operation (Dropping over-length VLM rows)] Main (rank 0) completed
+12/08/2026 17:36:06 - INFO - halo.data.pipeline.rejected_rows - Filtered out 0/28696 examples (0.0%) rejected during VLM over-length filtering (text tokens alone over max_length=2048)
+12/08/2026 17:36:06 - INFO - halo.entrypoints.data_setup - Example(s) from train dataset:
+12/08/2026 17:36:06 - INFO - halo.entrypoints.data_setup - {'images': [<PIL.JpegImagePlugin.JpegImageFile image mode=RGB size=944x1280 at 0x2AC41F7879B0>], 'history': [{'role': 'user', 'content': [{'type': 'image'}, {'type': 'text', 'text': 'Read this event poster and reply with one JSON object with exactly these keys: "title", "date", "start_time", "venue", "address", "price". Use null for anything the poster does not show.\ntitle: the name of the event, without a subtitle, author or presenter.\ndate: "YYYY-MM-DD", or "MM-DD" if the poster shows no year. For several days, the first.\nstart_time: 24-hour "HH:MM" when the event starts, not when doors or the box office open. For several start times, the first printed.\nvenue: the name of the place. address: the street address of the venue.\nprice: the full price at the door, not presale or student prices, as "<amount> <EUR|USD|GBP>", or "free". For seats at several prices, the lowest.'}], 'fields_json': None}, {'role': 'assistant', 'content': [{'type': 'text', 'text': '{"title": "Hollow Garden Market", "date": "2028-02-16", "start_time": "13:00", "venue": "The Cellar", "address": null, "price": null}'}], 'fields_json': None}], 'tools_json': None, 'reasoning_effort': None}
+12/08/2026 17:36:06 - INFO - halo.entrypoints.data_setup - Example(s) from test dataset:
+12/08/2026 17:36:06 - INFO - halo.entrypoints.data_setup - {'images': [<PIL.JpegImagePlugin.JpegImageFile image mode=RGB size=944x1280 at 0x2AC41F787DA0>], 'history': [{'role': 'user', 'content': [{'type': 'image'}, {'type': 'text', 'text': 'Read this event poster and reply with one JSON object with exactly these keys: "title", "date", "start_time", "venue", "address", "price". Use null for anything the poster does not show.\ntitle: the name of the event, without a subtitle, author or presenter.\ndate: "YYYY-MM-DD", or "MM-DD" if the poster shows no year. For several days, the first.\nstart_time: 24-hour "HH:MM" when the event starts, not when doors or the box office open. For several start times, the first printed.\nvenue: the name of the place. address: the street address of the venue.\nprice: the full price at the door, not presale or student prices, as "<amount> <EUR|USD|GBP>", or "free". For seats at several prices, the lowest.'}], 'fields_json': None}, {'role': 'assistant', 'content': [{'type': 'text', 'text': '{"title": "Hollow Garden Market", "date": "2028-02-16", "start_time": "13:00", "venue": "The Cellar", "address": null, "price": null}'}], 'fields_json': None}], 'tools_json': None, 'reasoning_effort': None}
+12/08/2026 17:36:06 - WARNING - accelerate.utils.other - Detected kernel version 4.19.0, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+12/08/2026 17:36:06 - INFO - halo.trainers.construction.accelerator - Created Accelerator with distributed_type: DistributedType.NO
+12/08/2026 17:36:06 - INFO - halo.trainers.construction.accelerator - Disabled native_amp to prevent fp32 output conversion (avoids OOM for long sequences)
+[INFO|trainer.py:727] 2026-12-08 17:36:06,711 >> max_steps is given, it will override any value given in num_train_epochs
+12/08/2026 17:36:06 - INFO - halo.trainers.distributed_trainer -   Optimizer: AdamWBF16 (stochastic rounding, 6B/param)
+12/08/2026 17:36:06 - INFO - halo.trainers.parallelism.mode_setup -   Aligned 392 trainable PEFT param tensors (adapters + modules_to_save) to torch.bfloat16
+12/08/2026 17:36:06 - INFO - halo.entrypoints.script - Starting SFT training (mode: gmm)...
+12/08/2026 17:36:06 - INFO - halo.entrypoints.script -   DP size: 1
+12/08/2026 17:36:06 - INFO - halo.entrypoints.script -   Attention: sdpa
+12/08/2026 17:36:06 - INFO - halo.entrypoints.script -   modality: vlm
+12/08/2026 17:36:07 - INFO - halo.optimizers.adamw_bf16 - ✓ AdamWBF16 optimizer: 34.9M bf16 params (SR, fused Triton step, up to 1 per launch), 0.0M fp32 params (standard)
+[INFO|trainer.py:1618] 2026-12-08 17:36:07,507 >> ***** Running training *****
+[INFO|trainer.py:1619] 2026-12-08 17:36:07,508 >>   Num examples = 28,596
+[INFO|trainer.py:1620] 2026-12-08 17:36:07,508 >>   Num Epochs = 1
+[INFO|trainer.py:1621] 2026-12-08 17:36:07,508 >>   Num update steps per epoch = 1,788
+[INFO|trainer.py:1622] 2026-12-08 17:36:07,508 >>   Instantaneous batch size per device = 16
+[INFO|trainer.py:1625] 2026-12-08 17:36:07,508 >>   Total train batch size (w. parallel, distributed & accumulation) = 16
+[INFO|trainer.py:1626] 2026-12-08 17:36:07,508 >>   Gradient Accumulation steps = 1
+[INFO|trainer.py:1627] 2026-12-08 17:36:07,508 >>   Total optimization steps = 1,500
+[INFO|trainer.py:1628] 2026-12-08 17:36:07,511 >>   Number of trainable parameters = 34,865,152
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -
+===== Model view inside Trainer =====
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats - PeftModelForCausalLM(
+  (base_model): LoraModel(
+    (model): Qwen3VLForConditionalGeneration(
+      (model): Qwen3VLModel(
+        (visual): Qwen3VLVisionModel(
+          (patch_embed): Qwen3VLVisionPatchEmbed(
+            (proj): Conv3d(3, 1024, kernel_size=(2, 16, 16), stride=(2, 16, 16))
+          )
+          (pos_embed): Embedding(2304, 1024)
+          (rotary_pos_emb): Qwen3VLVisionRotaryEmbedding()
+          (blocks): ModuleList(
+            (0-23): 24 x Qwen3VLVisionBlock(
+              (norm1): LayerNorm((1024,), eps=1e-06, elementwise_affine=True)
+              (norm2): LayerNorm((1024,), eps=1e-06, elementwise_affine=True)
+              (attn): Qwen3VLVisionAttention(
+                (qkv): Linear(in_features=1024, out_features=3072, bias=True)
+                (proj): Linear(in_features=1024, out_features=1024, bias=True)
+              )
+              (mlp): Qwen3VLVisionMLP(
+                (linear_fc1): Linear(in_features=1024, out_features=4096, bias=True)
+                (linear_fc2): Linear(in_features=4096, out_features=1024, bias=True)
+                (act_fn): GELUTanh()
+              )
+            )
+          )
+          (merger): Qwen3VLVisionPatchMerger(
+            (norm): LayerNorm((1024,), eps=1e-06, elementwise_affine=True)
+            (linear_fc1): Linear(in_features=4096, out_features=4096, bias=True)
+            (act_fn): GELU(approximate='none')
+            (linear_fc2): Linear(in_features=4096, out_features=2048, bias=True)
+          )
+          (deepstack_merger_list): ModuleList(
+            (0-2): 3 x Qwen3VLVisionPatchMerger(
+              (norm): LayerNorm((4096,), eps=1e-06, elementwise_affine=True)
+              (linear_fc1): Linear(in_features=4096, out_features=4096, bias=True)
+              (act_fn): GELU(approximate='none')
+              (linear_fc2): Linear(in_features=4096, out_features=2048, bias=True)
+            )
+          )
+        )
+        (language_model): Qwen3VLTextModel(
+          (embed_tokens): Embedding(151936, 2048)
+          (layers): ModuleList(
+            (0-27): 28 x Qwen3VLTextDecoderLayer(
+              (self_attn): Qwen3VLTextAttention(
+                (q_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2048, out_features=2048, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2048, out_features=32, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=32, out_features=2048, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (k_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2048, out_features=1024, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2048, out_features=32, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=32, out_features=1024, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (v_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2048, out_features=1024, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2048, out_features=32, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=32, out_features=1024, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (o_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2048, out_features=2048, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2048, out_features=32, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=32, out_features=2048, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (q_norm): LigerRMSNorm(weight_shape=(128,), eps=1e-06, offset=0.0, in_place=True, row_mode=None)
+                (k_norm): LigerRMSNorm(weight_shape=(128,), eps=1e-06, offset=0.0, in_place=True, row_mode=None)
+              )
+              (mlp): Qwen3VLTextMLP(
+                (gate_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2048, out_features=6144, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2048, out_features=32, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=32, out_features=6144, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (up_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2048, out_features=6144, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2048, out_features=32, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=32, out_features=6144, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (down_proj): lora.Linear(
+                  (base_layer): Linear(in_features=6144, out_features=2048, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=6144, out_features=32, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=32, out_features=2048, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (act_fn): SiLUActivation()
+              )
+              (input_layernorm): LigerRMSNorm(weight_shape=(2048,), eps=1e-06, offset=0.0, in_place=True, row_mode=None)
+              (post_attention_layernorm): LigerRMSNorm(weight_shape=(2048,), eps=1e-06, offset=0.0, in_place=True, row_mode=None)
+            )
+          )
+          (norm): LigerRMSNorm(weight_shape=(2048,), eps=1e-06, offset=0.0, in_place=True, row_mode=None)
+          (rotary_emb): Qwen3VLTextRotaryEmbedding()
+        )
+      )
+      (lm_head): Linear(in_features=2048, out_features=151936, bias=False)
+    )
+  )
+)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats - Total number of parameters (this rank): 2,162,397,184
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats - Number of trainable parameters (this rank): 34,865,152
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats - Percentage of trainable parameters: 1.61%
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -
+===== Model parameter statistics (per rank) =====
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats - List of module groups with normalized names:
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.q_proj.lora_A.default.weight - trainable: 1,835,008 / 1,835,008 (100.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.q_proj.lora_B.default.weight - trainable: 1,835,008 / 1,835,008 (100.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.k_proj.lora_A.default.weight - trainable: 1,835,008 / 1,835,008 (100.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.k_proj.lora_B.default.weight - trainable: 917,504 / 917,504 (100.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.v_proj.lora_A.default.weight - trainable: 1,835,008 / 1,835,008 (100.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.v_proj.lora_B.default.weight - trainable: 917,504 / 917,504 (100.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.o_proj.lora_A.default.weight - trainable: 1,835,008 / 1,835,008 (100.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.o_proj.lora_B.default.weight - trainable: 1,835,008 / 1,835,008 (100.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.mlp.gate_proj.lora_A.default.weight - trainable: 1,835,008 / 1,835,008 (100.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.mlp.gate_proj.lora_B.default.weight - trainable: 5,505,024 / 5,505,024 (100.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.mlp.up_proj.lora_A.default.weight - trainable: 1,835,008 / 1,835,008 (100.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.mlp.up_proj.lora_B.default.weight - trainable: 5,505,024 / 5,505,024 (100.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.mlp.down_proj.lora_A.default.weight - trainable: 5,505,024 / 5,505,024 (100.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.mlp.down_proj.lora_B.default.weight - trainable: 1,835,008 / 1,835,008 (100.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.patch_embed.proj.weight - trainable: 0 / 1,572,864 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.patch_embed.proj.bias - trainable: 0 / 1,024 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.pos_embed.weight - trainable: 0 / 2,359,296 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.blocks.X.norm1.weight - trainable: 0 / 24,576 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.blocks.X.norm1.bias - trainable: 0 / 24,576 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.blocks.X.norm2.weight - trainable: 0 / 24,576 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.blocks.X.norm2.bias - trainable: 0 / 24,576 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.blocks.X.attn.qkv.weight - trainable: 0 / 75,497,472 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.blocks.X.attn.qkv.bias - trainable: 0 / 73,728 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.blocks.X.attn.proj.weight - trainable: 0 / 25,165,824 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.blocks.X.attn.proj.bias - trainable: 0 / 24,576 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.blocks.X.mlp.linear_fc1.weight - trainable: 0 / 100,663,296 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.blocks.X.mlp.linear_fc1.bias - trainable: 0 / 98,304 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.blocks.X.mlp.linear_fc2.weight - trainable: 0 / 100,663,296 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.blocks.X.mlp.linear_fc2.bias - trainable: 0 / 24,576 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.merger.norm.weight - trainable: 0 / 1,024 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.merger.norm.bias - trainable: 0 / 1,024 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.merger.linear_fc1.weight - trainable: 0 / 16,777,216 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.merger.linear_fc1.bias - trainable: 0 / 4,096 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.merger.linear_fc2.weight - trainable: 0 / 8,388,608 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.merger.linear_fc2.bias - trainable: 0 / 2,048 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.deepstack_merger_list.X.norm.weight - trainable: 0 / 12,288 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.deepstack_merger_list.X.norm.bias - trainable: 0 / 12,288 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.deepstack_merger_list.X.linear_fc1.weight - trainable: 0 / 50,331,648 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.deepstack_merger_list.X.linear_fc1.bias - trainable: 0 / 12,288 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.deepstack_merger_list.X.linear_fc2.weight - trainable: 0 / 25,165,824 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.deepstack_merger_list.X.linear_fc2.bias - trainable: 0 / 6,144 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.embed_tokens.weight - trainable: 0 / 311,164,928 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.q_proj.base_layer.weight - trainable: 0 / 117,440,512 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.k_proj.base_layer.weight - trainable: 0 / 58,720,256 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.v_proj.base_layer.weight - trainable: 0 / 58,720,256 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.o_proj.base_layer.weight - trainable: 0 / 117,440,512 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.q_norm.weight - trainable: 0 / 3,584 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.k_norm.weight - trainable: 0 / 3,584 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.mlp.gate_proj.base_layer.weight - trainable: 0 / 352,321,536 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.mlp.up_proj.base_layer.weight - trainable: 0 / 352,321,536 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.mlp.down_proj.base_layer.weight - trainable: 0 / 352,321,536 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.input_layernorm.weight - trainable: 0 / 57,344 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.post_attention_layernorm.weight - trainable: 0 / 57,344 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.norm.weight - trainable: 0 / 2,048 (0.00%)
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -
+===== Model parameter dtypes =====
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats - Parameter dtypes breakdown:
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats -   torch.bfloat16  - total: 2,162,397,184 params, trainable: 34,865,152 (1.61%), memory: 4.03 GB
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats - Total parameter memory: 4.03 GB
+12/08/2026 17:36:07 - INFO - halo.callbacks.parameter_stats - ========================================
+12/08/2026 17:36:14 - WARNING - liger_kernel.backends.registry - Backend impl 'liger_kernel.ops.backends._ascend.cross_entropy' for op 'cross_entropy' could not be imported: ImportError: cannot import name 'tanh' from 'triton.language.math' (/usr/local/lib/python3.12/dist-packages/triton/language/math.py)
+                                                  {'loss': '0.5553', 'grad_norm': '9.125', 'learning_rate': '0', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1084, 'num_attended_tokens_seen': '1.882e+04', 'entropy': '0.04901', 'mean_token_accuracy': '0.9179', 'epoch': '0.0005593'}
+{'loss': '0.5977', 'grad_norm': '6.5', 'learning_rate': '8.889e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 5434, 'num_attended_tokens_seen': '9.757e+04', 'entropy': '0.06146', 'mean_token_accuracy': '0.9163', 'epoch': '0.002796'}
+{'loss': '0.471', 'grad_norm': '3.516', 'learning_rate': '2e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 10542, 'num_attended_tokens_seen': '1.963e+05', 'entropy': '0.07238', 'mean_token_accuracy': '0.9297', 'epoch': '0.005593'}
+{'loss': '0.1894', 'grad_norm': '0.9453', 'learning_rate': '3.111e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 16102, 'num_attended_tokens_seen': '2.983e+05', 'entropy': '0.07548', 'mean_token_accuracy': '0.9626', 'epoch': '0.008389'}
+{'loss': '0.07862', 'grad_norm': '0.8008', 'learning_rate': '4.222e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 21373, 'num_attended_tokens_seen': '4.007e+05', 'entropy': '0.09359', 'mean_token_accuracy': '0.9793', 'epoch': '0.01119'}
+{'loss': '0.04623', 'grad_norm': '0.4258', 'learning_rate': '5.333e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 26240, 'num_attended_tokens_seen': '5.032e+05', 'entropy': '0.09801', 'mean_token_accuracy': '0.9873', 'epoch': '0.01398'}
+{'loss': '0.04228', 'grad_norm': '0.6055', 'learning_rate': '6.444e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 31500, 'num_attended_tokens_seen': '6.03e+05', 'entropy': '0.06627', 'mean_token_accuracy': '0.9892', 'epoch': '0.01678'}
+{'loss': '0.0127', 'grad_norm': '0.2158', 'learning_rate': '7.556e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 36266, 'num_attended_tokens_seen': '7.055e+05', 'entropy': '0.02662', 'mean_token_accuracy': '0.9973', 'epoch': '0.01957'}
+{'loss': '0.03067', 'grad_norm': '0.3008', 'learning_rate': '8.667e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 41906, 'num_attended_tokens_seen': '8.046e+05', 'entropy': '0.03926', 'mean_token_accuracy': '0.9931', 'epoch': '0.02237'}
+{'loss': '0.02449', 'grad_norm': '0.8672', 'learning_rate': '9.778e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 46548, 'num_attended_tokens_seen': '9.057e+05', 'entropy': '0.01719', 'mean_token_accuracy': '0.9931', 'epoch': '0.02517'}
+{'loss': '0.02156', 'grad_norm': '0.4375', 'learning_rate': '0.0001', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 51679, 'num_attended_tokens_seen': '1.003e+06', 'entropy': '0.02934', 'mean_token_accuracy': '0.993', 'epoch': '0.02796'}
+{'loss': '0.02393', 'grad_norm': '0.5273', 'learning_rate': '9.999e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 57608, 'num_attended_tokens_seen': '1.096e+06', 'entropy': '0.04038', 'mean_token_accuracy': '0.9899', 'epoch': '0.03076'}
+{'loss': '0.01348', 'grad_norm': '0.3262', 'learning_rate': '9.998e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 62568, 'num_attended_tokens_seen': '1.197e+06', 'entropy': '0.01452', 'mean_token_accuracy': '0.997', 'epoch': '0.03356'}
+{'loss': '0.02216', 'grad_norm': '0.4277', 'learning_rate': '9.996e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 68093, 'num_attended_tokens_seen': '1.292e+06', 'entropy': '0.03018', 'mean_token_accuracy': '0.992', 'epoch': '0.03635'}
+{'loss': '0.03233', 'grad_norm': '0.6406', 'learning_rate': '9.993e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 73660, 'num_attended_tokens_seen': '1.389e+06', 'entropy': '0.03546', 'mean_token_accuracy': '0.9905', 'epoch': '0.03915'}
+{'loss': '0.01086', 'grad_norm': '0.4082', 'learning_rate': '9.99e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 78774, 'num_attended_tokens_seen': '1.488e+06', 'entropy': '0.01794', 'mean_token_accuracy': '0.9973', 'epoch': '0.04195'}
+{'loss': '0.01032', 'grad_norm': '0.3203', 'learning_rate': '9.987e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 83987, 'num_attended_tokens_seen': '1.586e+06', 'entropy': '0.01309', 'mean_token_accuracy': '0.9956', 'epoch': '0.04474'}
+{'loss': '0.002899', 'grad_norm': '0.03784', 'learning_rate': '9.982e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 88551, 'num_attended_tokens_seen': '1.687e+06', 'entropy': '0.005694', 'mean_token_accuracy': '0.9989', 'epoch': '0.04754'}
+{'loss': '0.01242', 'grad_norm': '0.1943', 'learning_rate': '9.977e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 93484, 'num_attended_tokens_seen': '1.783e+06', 'entropy': '0.01765', 'mean_token_accuracy': '0.9957', 'epoch': '0.05034'}
+{'loss': '0.01593', 'grad_norm': '0.3672', 'learning_rate': '9.972e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 98821, 'num_attended_tokens_seen': '1.883e+06', 'entropy': '0.02804', 'mean_token_accuracy': '0.9946', 'epoch': '0.05313'}
+{'loss': '0.01948', 'grad_norm': '0.05176', 'learning_rate': '9.966e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 104665, 'num_attended_tokens_seen': '1.981e+06', 'entropy': '0.02838', 'mean_token_accuracy': '0.9937', 'epoch': '0.05593'}
+{'loss': '0.01174', 'grad_norm': '0.2373', 'learning_rate': '9.959e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 110028, 'num_attended_tokens_seen': '2.083e+06', 'entropy': '0.01733', 'mean_token_accuracy': '0.9953', 'epoch': '0.05872'}
+{'loss': '0.01524', 'grad_norm': '0.6562', 'learning_rate': '9.952e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 115530, 'num_attended_tokens_seen': '2.184e+06', 'entropy': '0.01624', 'mean_token_accuracy': '0.9944', 'epoch': '0.06152'}
+{'loss': '0.01097', 'grad_norm': '0.3496', 'learning_rate': '9.945e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 121091, 'num_attended_tokens_seen': '2.286e+06', 'entropy': '0.01923', 'mean_token_accuracy': '0.9944', 'epoch': '0.06432'}
+{'loss': '0.00218', 'grad_norm': '0.02612', 'learning_rate': '9.936e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 125736, 'num_attended_tokens_seen': '2.386e+06', 'entropy': '0.002424', 'mean_token_accuracy': '0.9996', 'epoch': '0.06711'}
+{'loss': '0.01777', 'grad_norm': '0.4004', 'learning_rate': '9.927e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 131264, 'num_attended_tokens_seen': '2.483e+06', 'entropy': '0.02648', 'mean_token_accuracy': '0.9926', 'epoch': '0.06991'}
+{'loss': '0.005161', 'grad_norm': '0.01331', 'learning_rate': '9.918e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 136435, 'num_attended_tokens_seen': '2.583e+06', 'entropy': '0.007417', 'mean_token_accuracy': '0.9979', 'epoch': '0.07271'}
+{'loss': '0.01236', 'grad_norm': '0.2051', 'learning_rate': '9.908e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 141643, 'num_attended_tokens_seen': '2.681e+06', 'entropy': '0.0188', 'mean_token_accuracy': '0.995', 'epoch': '0.0755'}
+{'loss': '0.01637', 'grad_norm': '0.2891', 'learning_rate': '9.897e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 146991, 'num_attended_tokens_seen': '2.783e+06', 'entropy': '0.0258', 'mean_token_accuracy': '0.9953', 'epoch': '0.0783'}
+{'loss': '0.005679', 'grad_norm': '0.4863', 'learning_rate': '9.886e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 151932, 'num_attended_tokens_seen': '2.885e+06', 'entropy': '0.00705', 'mean_token_accuracy': '0.9974', 'epoch': '0.0811'}
+{'loss': '0.003159', 'grad_norm': '0.02625', 'learning_rate': '9.874e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 156794, 'num_attended_tokens_seen': '2.987e+06', 'entropy': '0.004765', 'mean_token_accuracy': '0.999', 'epoch': '0.08389'}
+{'loss': '0.01771', 'grad_norm': '0.2773', 'learning_rate': '9.862e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 162565, 'num_attended_tokens_seen': '3.086e+06', 'entropy': '0.02636', 'mean_token_accuracy': '0.9948', 'epoch': '0.08669'}
+{'loss': '0.01256', 'grad_norm': '0.3203', 'learning_rate': '9.849e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 168130, 'num_attended_tokens_seen': '3.184e+06', 'entropy': '0.01799', 'mean_token_accuracy': '0.9953', 'epoch': '0.08949'}
+{'loss': '0.008464', 'grad_norm': '0.498', 'learning_rate': '9.836e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 172998, 'num_attended_tokens_seen': '3.285e+06', 'entropy': '0.01106', 'mean_token_accuracy': '0.9961', 'epoch': '0.09228'}
+{'loss': '0.007424', 'grad_norm': '0.1094', 'learning_rate': '9.822e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 177873, 'num_attended_tokens_seen': '3.383e+06', 'entropy': '0.008685', 'mean_token_accuracy': '0.9973', 'epoch': '0.09508'}
+{'loss': '0.01239', 'grad_norm': '0.07275', 'learning_rate': '9.807e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 183069, 'num_attended_tokens_seen': '3.486e+06', 'entropy': '0.0206', 'mean_token_accuracy': '0.995', 'epoch': '0.09787'}
+{'loss': '0.002264', 'grad_norm': '0.008423', 'learning_rate': '9.792e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 187926, 'num_attended_tokens_seen': '3.591e+06', 'entropy': '0.00501', 'mean_token_accuracy': '0.9992', 'epoch': '0.1007'}
+{'loss': '0.003148', 'grad_norm': '0.3535', 'learning_rate': '9.776e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 192663, 'num_attended_tokens_seen': '3.693e+06', 'entropy': '0.005708', 'mean_token_accuracy': '0.9987', 'epoch': '0.1035'}
+{'loss': '0.006394', 'grad_norm': '0.1758', 'learning_rate': '9.76e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 197430, 'num_attended_tokens_seen': '3.793e+06', 'entropy': '0.01137', 'mean_token_accuracy': '0.9977', 'epoch': '0.1063'}
+{'loss': '0.01257', 'grad_norm': '0.4375', 'learning_rate': '9.743e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 202989, 'num_attended_tokens_seen': '3.889e+06', 'entropy': '0.01796', 'mean_token_accuracy': '0.9941', 'epoch': '0.1091'}
+{'loss': '0.01161', 'grad_norm': '0.01257', 'learning_rate': '9.726e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 207908, 'num_attended_tokens_seen': '3.991e+06', 'entropy': '0.007717', 'mean_token_accuracy': '0.9972', 'epoch': '0.1119'}
+[INFO|tokenization_utils_base.py:2154] 2026-12-08 17:43:05,491 >> tokenizer config file saved in /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-200/tokenizer_config.json
+[INFO|processing_utils.py:1257] 2026-12-08 17:43:06,076 >> chat template saved in /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-200/chat_template.jinja
+[INFO|processing_utils.py:1278] 2026-12-08 17:43:06,077 >> processor saved in /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-200/processor_config.json
+/usr/local/lib/python3.12/dist-packages/peft/utils/save_and_load.py:364: UserWarning: Could not find a config file in Qwen/Qwen3-VL-2B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+12/08/2026 17:43:06 - INFO - halo.checkpoint.parallel.adapters - Saved PEFT adapters to /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-200
+12/08/2026 17:43:06 - INFO - halo.checkpoint.parallel.sidecars - ✓ Persisted LR scheduler to /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-200
+{'loss': '0.007546', 'grad_norm': '0.3066', 'learning_rate': '9.708e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 213161, 'num_attended_tokens_seen': '4.088e+06', 'entropy': '0.01407', 'mean_token_accuracy': '0.9975', 'epoch': '0.1147'}
+{'loss': '0.005569', 'grad_norm': '0.008484', 'learning_rate': '9.69e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 218445, 'num_attended_tokens_seen': '4.188e+06', 'entropy': '0.009057', 'mean_token_accuracy': '0.9974', 'epoch': '0.1174'}
+{'loss': '0.01844', 'grad_norm': '0.3633', 'learning_rate': '9.671e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 224840, 'num_attended_tokens_seen': '4.284e+06', 'entropy': '0.03645', 'mean_token_accuracy': '0.9923', 'epoch': '0.1202'}
+{'loss': '0.004165', 'grad_norm': '0.208', 'learning_rate': '9.651e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 230019, 'num_attended_tokens_seen': '4.388e+06', 'entropy': '0.01081', 'mean_token_accuracy': '0.9988', 'epoch': '0.123'}
+{'loss': '0.01114', 'grad_norm': '0.1445', 'learning_rate': '9.631e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 235092, 'num_attended_tokens_seen': '4.485e+06', 'entropy': '0.01375', 'mean_token_accuracy': '0.9968', 'epoch': '0.1258'}
+{'loss': '0.007502', 'grad_norm': '0.3047', 'learning_rate': '9.611e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 240649, 'num_attended_tokens_seen': '4.588e+06', 'entropy': '0.01391', 'mean_token_accuracy': '0.9969', 'epoch': '0.1286'}
+{'loss': '0.008499', 'grad_norm': '0.01868', 'learning_rate': '9.589e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 245793, 'num_attended_tokens_seen': '4.694e+06', 'entropy': '0.016', 'mean_token_accuracy': '0.9973', 'epoch': '0.1314'}
+{'loss': '0.01247', 'grad_norm': '0.3535', 'learning_rate': '9.568e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 251186, 'num_attended_tokens_seen': '4.794e+06', 'entropy': '0.0153', 'mean_token_accuracy': '0.9957', 'epoch': '0.1342'}
+{'loss': '0.0002706', 'grad_norm': '0.03882', 'learning_rate': '9.546e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 255825, 'num_attended_tokens_seen': '4.9e+06', 'entropy': '0.001136', 'mean_token_accuracy': '1', 'epoch': '0.137'}
+{'loss': '0.01117', 'grad_norm': '0.3125', 'learning_rate': '9.523e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 261677, 'num_attended_tokens_seen': '5e+06', 'entropy': '0.01463', 'mean_token_accuracy': '0.9956', 'epoch': '0.1398'}
+{'loss': '0.01225', 'grad_norm': '0.5859', 'learning_rate': '9.499e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 266561, 'num_attended_tokens_seen': '5.103e+06', 'entropy': '0.01795', 'mean_token_accuracy': '0.9937', 'epoch': '0.1426'}
+{'loss': '0.009272', 'grad_norm': '0.1104', 'learning_rate': '9.476e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 271635, 'num_attended_tokens_seen': '5.2e+06', 'entropy': '0.01422', 'mean_token_accuracy': '0.9965', 'epoch': '0.1454'}
+{'loss': '0.01678', 'grad_norm': '0.2539', 'learning_rate': '9.451e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 277125, 'num_attended_tokens_seen': '5.299e+06', 'entropy': '0.02665', 'mean_token_accuracy': '0.9927', 'epoch': '0.1482'}
+{'loss': '0.007765', 'grad_norm': '0.1582', 'learning_rate': '9.427e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 282382, 'num_attended_tokens_seen': '5.398e+06', 'entropy': '0.009702', 'mean_token_accuracy': '0.9968', 'epoch': '0.151'}
+{'loss': '0.01832', 'grad_norm': '0.2734', 'learning_rate': '9.401e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 288545, 'num_attended_tokens_seen': '5.495e+06', 'entropy': '0.02627', 'mean_token_accuracy': '0.9922', 'epoch': '0.1538'}
+{'loss': '0.01091', 'grad_norm': '0.2432', 'learning_rate': '9.375e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 294037, 'num_attended_tokens_seen': '5.596e+06', 'entropy': '0.01319', 'mean_token_accuracy': '0.9962', 'epoch': '0.1566'}
+{'loss': '0.001519', 'grad_norm': '0.003082', 'learning_rate': '9.349e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 298819, 'num_attended_tokens_seen': '5.697e+06', 'entropy': '0.002912', 'mean_token_accuracy': '0.9992', 'epoch': '0.1594'}
+{'loss': '0.01521', 'grad_norm': '0.3848', 'learning_rate': '9.322e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 303816, 'num_attended_tokens_seen': '5.795e+06', 'entropy': '0.02511', 'mean_token_accuracy': '0.9946', 'epoch': '0.1622'}
+{'loss': '0.008923', 'grad_norm': '0.3203', 'learning_rate': '9.295e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 309127, 'num_attended_tokens_seen': '5.896e+06', 'entropy': '0.01229', 'mean_token_accuracy': '0.9959', 'epoch': '0.165'}
+{'loss': '0.004418', 'grad_norm': '0.2002', 'learning_rate': '9.267e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 313948, 'num_attended_tokens_seen': '6.002e+06', 'entropy': '0.007203', 'mean_token_accuracy': '0.9988', 'epoch': '0.1678'}
+{'loss': '0.008599', 'grad_norm': '0.5977', 'learning_rate': '9.238e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 318870, 'num_attended_tokens_seen': '6.106e+06', 'entropy': '0.00502', 'mean_token_accuracy': '0.9974', 'epoch': '0.1706'}
+{'loss': '0.02217', 'grad_norm': '0.6992', 'learning_rate': '9.209e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 324101, 'num_attended_tokens_seen': '6.202e+06', 'entropy': '0.02673', 'mean_token_accuracy': '0.9916', 'epoch': '0.1734'}
+{'loss': '0.01878', 'grad_norm': '0.373', 'learning_rate': '9.18e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 329881, 'num_attended_tokens_seen': '6.297e+06', 'entropy': '0.02133', 'mean_token_accuracy': '0.992', 'epoch': '0.1762'}
+{'loss': '0.009564', 'grad_norm': '0.2236', 'learning_rate': '9.15e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 335292, 'num_attended_tokens_seen': '6.398e+06', 'entropy': '0.0182', 'mean_token_accuracy': '0.9957', 'epoch': '0.179'}
+{'loss': '0.001825', 'grad_norm': '0.0874', 'learning_rate': '9.12e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 340125, 'num_attended_tokens_seen': '6.504e+06', 'entropy': '0.003229', 'mean_token_accuracy': '0.9994', 'epoch': '0.1818'}
+{'loss': '0.007735', 'grad_norm': '0.005066', 'learning_rate': '9.089e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 345392, 'num_attended_tokens_seen': '6.603e+06', 'entropy': '0.01335', 'mean_token_accuracy': '0.9968', 'epoch': '0.1846'}
+{'loss': '0.005704', 'grad_norm': '0.006134', 'learning_rate': '9.058e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 350130, 'num_attended_tokens_seen': '6.703e+06', 'entropy': '0.006034', 'mean_token_accuracy': '0.9975', 'epoch': '0.1874'}
+{'loss': '0.008874', 'grad_norm': '0.4824', 'learning_rate': '9.026e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 355612, 'num_attended_tokens_seen': '6.803e+06', 'entropy': '0.01444', 'mean_token_accuracy': '0.9967', 'epoch': '0.1902'}
+{'loss': '0.01338', 'grad_norm': '0.2422', 'learning_rate': '8.994e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 361287, 'num_attended_tokens_seen': '6.898e+06', 'entropy': '0.02042', 'mean_token_accuracy': '0.9952', 'epoch': '0.193'}
+{'loss': '0.01255', 'grad_norm': '0.3184', 'learning_rate': '8.961e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 366709, 'num_attended_tokens_seen': '6.996e+06', 'entropy': '0.02397', 'mean_token_accuracy': '0.9943', 'epoch': '0.1957'}
+{'loss': '0.008541', 'grad_norm': '0.3242', 'learning_rate': '8.928e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 371949, 'num_attended_tokens_seen': '7.096e+06', 'entropy': '0.00907', 'mean_token_accuracy': '0.9969', 'epoch': '0.1985'}
+{'loss': '0.005995', 'grad_norm': '0.4121', 'learning_rate': '8.894e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 376791, 'num_attended_tokens_seen': '7.191e+06', 'entropy': '0.00746', 'mean_token_accuracy': '0.9967', 'epoch': '0.2013'}
+{'loss': '0.01334', 'grad_norm': '0.03955', 'learning_rate': '8.86e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 382212, 'num_attended_tokens_seen': '7.289e+06', 'entropy': '0.01934', 'mean_token_accuracy': '0.9956', 'epoch': '0.2041'}
+{'loss': '0.005381', 'grad_norm': '0.0874', 'learning_rate': '8.826e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 386654, 'num_attended_tokens_seen': '7.386e+06', 'entropy': '0.004404', 'mean_token_accuracy': '0.9982', 'epoch': '0.2069'}
+{'loss': '0.006239', 'grad_norm': '0.001465', 'learning_rate': '8.791e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 391769, 'num_attended_tokens_seen': '7.485e+06', 'entropy': '0.008117', 'mean_token_accuracy': '0.9978', 'epoch': '0.2097'}
+{'loss': '0.01123', 'grad_norm': '0.1562', 'learning_rate': '8.755e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 396884, 'num_attended_tokens_seen': '7.58e+06', 'entropy': '0.01305', 'mean_token_accuracy': '0.9955', 'epoch': '0.2125'}
+{'loss': '0.01297', 'grad_norm': '0.006073', 'learning_rate': '8.719e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 402372, 'num_attended_tokens_seen': '7.682e+06', 'entropy': '0.02336', 'mean_token_accuracy': '0.9953', 'epoch': '0.2153'}
+{'loss': '0.01534', 'grad_norm': '0.2578', 'learning_rate': '8.683e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 408466, 'num_attended_tokens_seen': '7.781e+06', 'entropy': '0.02087', 'mean_token_accuracy': '0.9939', 'epoch': '0.2181'}
+{'loss': '0.01523', 'grad_norm': '0.334', 'learning_rate': '8.646e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 414246, 'num_attended_tokens_seen': '7.879e+06', 'entropy': '0.01866', 'mean_token_accuracy': '0.9948', 'epoch': '0.2209'}
+{'loss': '0.01391', 'grad_norm': '0.2227', 'learning_rate': '8.609e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 419778, 'num_attended_tokens_seen': '7.976e+06', 'entropy': '0.02109', 'mean_token_accuracy': '0.9944', 'epoch': '0.2237'}
+[INFO|tokenization_utils_base.py:2154] 2026-12-08 17:49:56,546 >> tokenizer config file saved in /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-400/tokenizer_config.json
+[INFO|processing_utils.py:1257] 2026-12-08 17:49:57,336 >> chat template saved in /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-400/chat_template.jinja
+[INFO|processing_utils.py:1278] 2026-12-08 17:49:57,337 >> processor saved in /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-400/processor_config.json
+12/08/2026 17:49:57 - INFO - halo.checkpoint.parallel.adapters - Saved PEFT adapters to /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-400
+12/08/2026 17:49:57 - INFO - halo.checkpoint.parallel.sidecars - ✓ Persisted LR scheduler to /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-400
+{'loss': '0.01659', 'grad_norm': '0.2051', 'learning_rate': '8.572e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 426764, 'num_attended_tokens_seen': '8.074e+06', 'entropy': '0.02667', 'mean_token_accuracy': '0.9918', 'epoch': '0.2265'}
+{'loss': '0.001827', 'grad_norm': '0.06128', 'learning_rate': '8.534e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 431637, 'num_attended_tokens_seen': '8.181e+06', 'entropy': '0.003433', 'mean_token_accuracy': '0.9988', 'epoch': '0.2293'}
+{'loss': '0.0103', 'grad_norm': '0.3262', 'learning_rate': '8.495e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 436977, 'num_attended_tokens_seen': '8.284e+06', 'entropy': '0.01479', 'mean_token_accuracy': '0.9968', 'epoch': '0.2321'}
+{'loss': '0.003342', 'grad_norm': '0.01312', 'learning_rate': '8.456e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 441906, 'num_attended_tokens_seen': '8.383e+06', 'entropy': '0.005289', 'mean_token_accuracy': '0.9986', 'epoch': '0.2349'}
+{'loss': '0.00583', 'grad_norm': '0.3652', 'learning_rate': '8.417e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 446890, 'num_attended_tokens_seen': '8.479e+06', 'entropy': '0.006887', 'mean_token_accuracy': '0.9986', 'epoch': '0.2377'}
+{'loss': '0.02072', 'grad_norm': '0.2988', 'learning_rate': '8.378e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 452867, 'num_attended_tokens_seen': '8.574e+06', 'entropy': '0.03143', 'mean_token_accuracy': '0.991', 'epoch': '0.2405'}
+{'loss': '0.01342', 'grad_norm': '0.1484', 'learning_rate': '8.338e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 458486, 'num_attended_tokens_seen': '8.672e+06', 'entropy': '0.01647', 'mean_token_accuracy': '0.9945', 'epoch': '0.2433'}
+{'loss': '0.008072', 'grad_norm': '0.291', 'learning_rate': '8.297e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 463571, 'num_attended_tokens_seen': '8.773e+06', 'entropy': '0.01095', 'mean_token_accuracy': '0.9965', 'epoch': '0.2461'}
+{'loss': '0.006302', 'grad_norm': '0.03613', 'learning_rate': '8.256e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 468722, 'num_attended_tokens_seen': '8.872e+06', 'entropy': '0.00708', 'mean_token_accuracy': '0.9965', 'epoch': '0.2489'}
+{'loss': '0.01352', 'grad_norm': '0.2617', 'learning_rate': '8.215e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 473840, 'num_attended_tokens_seen': '8.973e+06', 'entropy': '0.01464', 'mean_token_accuracy': '0.9955', 'epoch': '0.2517'}
+{'loss': '0.008566', 'grad_norm': '0.01233', 'learning_rate': '8.174e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 479173, 'num_attended_tokens_seen': '9.075e+06', 'entropy': '0.01227', 'mean_token_accuracy': '0.9953', 'epoch': '0.2545'}
+{'loss': '0.006086', 'grad_norm': '0.2178', 'learning_rate': '8.132e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 484445, 'num_attended_tokens_seen': '9.174e+06', 'entropy': '0.008177', 'mean_token_accuracy': '0.9972', 'epoch': '0.2573'}
+{'loss': '0.009633', 'grad_norm': '0.01624', 'learning_rate': '8.09e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 489754, 'num_attended_tokens_seen': '9.277e+06', 'entropy': '0.01606', 'mean_token_accuracy': '0.9943', 'epoch': '0.2601'}
+{'loss': '0.01217', 'grad_norm': '0.1738', 'learning_rate': '8.047e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 495322, 'num_attended_tokens_seen': '9.372e+06', 'entropy': '0.02072', 'mean_token_accuracy': '0.9944', 'epoch': '0.2629'}
+{'loss': '0.01383', 'grad_norm': '0.3223', 'learning_rate': '8.004e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 500698, 'num_attended_tokens_seen': '9.472e+06', 'entropy': '0.02233', 'mean_token_accuracy': '0.9946', 'epoch': '0.2657'}
+{'loss': '0.01109', 'grad_norm': '0.001205', 'learning_rate': '7.961e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 506201, 'num_attended_tokens_seen': '9.572e+06', 'entropy': '0.01776', 'mean_token_accuracy': '0.9942', 'epoch': '0.2685'}
+{'loss': '0.007479', 'grad_norm': '0.21', 'learning_rate': '7.917e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 511215, 'num_attended_tokens_seen': '9.669e+06', 'entropy': '0.01028', 'mean_token_accuracy': '0.997', 'epoch': '0.2713'}
+{'loss': '0.00253', 'grad_norm': '0.07617', 'learning_rate': '7.873e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 515896, 'num_attended_tokens_seen': '9.77e+06', 'entropy': '0.00373', 'mean_token_accuracy': '0.9989', 'epoch': '0.274'}
+{'loss': '0.008572', 'grad_norm': '0.004272', 'learning_rate': '7.829e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 520758, 'num_attended_tokens_seen': '9.866e+06', 'entropy': '0.009303', 'mean_token_accuracy': '0.9961', 'epoch': '0.2768'}
+{'loss': '0.01381', 'grad_norm': '0.2441', 'learning_rate': '7.784e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 525891, 'num_attended_tokens_seen': '9.962e+06', 'entropy': '0.02156', 'mean_token_accuracy': '0.9951', 'epoch': '0.2796'}
+{'loss': '0.006092', 'grad_norm': '0.1865', 'learning_rate': '7.739e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 531136, 'num_attended_tokens_seen': '1.006e+07', 'entropy': '0.008638', 'mean_token_accuracy': '0.9979', 'epoch': '0.2824'}
+{'loss': '0.008555', 'grad_norm': '0.21', 'learning_rate': '7.694e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 536747, 'num_attended_tokens_seen': '1.016e+07', 'entropy': '0.01511', 'mean_token_accuracy': '0.9948', 'epoch': '0.2852'}
+{'loss': '0.005393', 'grad_norm': '0.03345', 'learning_rate': '7.648e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 541764, 'num_attended_tokens_seen': '1.026e+07', 'entropy': '0.01284', 'mean_token_accuracy': '0.9972', 'epoch': '0.288'}
+{'loss': '0.01493', 'grad_norm': '0.2197', 'learning_rate': '7.602e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 547477, 'num_attended_tokens_seen': '1.036e+07', 'entropy': '0.01848', 'mean_token_accuracy': '0.9942', 'epoch': '0.2908'}
+{'loss': '0.0004277', 'grad_norm': '0.2227', 'learning_rate': '7.556e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 552005, 'num_attended_tokens_seen': '1.046e+07', 'entropy': '0.001124', 'mean_token_accuracy': '1', 'epoch': '0.2936'}
+{'loss': '0.009659', 'grad_norm': '0.05176', 'learning_rate': '7.509e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 556914, 'num_attended_tokens_seen': '1.056e+07', 'entropy': '0.01745', 'mean_token_accuracy': '0.9957', 'epoch': '0.2964'}
+{'loss': '0.007623', 'grad_norm': '0.1699', 'learning_rate': '7.463e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 562200, 'num_attended_tokens_seen': '1.066e+07', 'entropy': '0.01127', 'mean_token_accuracy': '0.9977', 'epoch': '0.2992'}
+{'loss': '0.004415', 'grad_norm': '0.004791', 'learning_rate': '7.415e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 566780, 'num_attended_tokens_seen': '1.076e+07', 'entropy': '0.005354', 'mean_token_accuracy': '0.9985', 'epoch': '0.302'}
+{'loss': '0.007564', 'grad_norm': '0.3789', 'learning_rate': '7.368e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 571553, 'num_attended_tokens_seen': '1.085e+07', 'entropy': '0.01128', 'mean_token_accuracy': '0.996', 'epoch': '0.3048'}
+{'loss': '0.007128', 'grad_norm': '0.02124', 'learning_rate': '7.32e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 576542, 'num_attended_tokens_seen': '1.095e+07', 'entropy': '0.00837', 'mean_token_accuracy': '0.9972', 'epoch': '0.3076'}
+{'loss': '0.01469', 'grad_norm': '0.4492', 'learning_rate': '7.272e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 581659, 'num_attended_tokens_seen': '1.105e+07', 'entropy': '0.01928', 'mean_token_accuracy': '0.9939', 'epoch': '0.3104'}
+{'loss': '0.0125', 'grad_norm': '0.3496', 'learning_rate': '7.224e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 587631, 'num_attended_tokens_seen': '1.115e+07', 'entropy': '0.03358', 'mean_token_accuracy': '0.992', 'epoch': '0.3132'}
+{'loss': '0.004324', 'grad_norm': '0.2129', 'learning_rate': '7.176e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 592593, 'num_attended_tokens_seen': '1.126e+07', 'entropy': '0.006839', 'mean_token_accuracy': '0.9978', 'epoch': '0.316'}
+{'loss': '0.005053', 'grad_norm': '0.0008354', 'learning_rate': '7.127e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 597903, 'num_attended_tokens_seen': '1.136e+07', 'entropy': '0.006876', 'mean_token_accuracy': '0.9976', 'epoch': '0.3188'}
+{'loss': '0.004167', 'grad_norm': '0.2754', 'learning_rate': '7.078e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 602979, 'num_attended_tokens_seen': '1.146e+07', 'entropy': '0.006003', 'mean_token_accuracy': '0.9984', 'epoch': '0.3216'}
+{'loss': '0.006056', 'grad_norm': '0.00296', 'learning_rate': '7.029e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 607764, 'num_attended_tokens_seen': '1.156e+07', 'entropy': '0.009939', 'mean_token_accuracy': '0.9973', 'epoch': '0.3244'}
+{'loss': '0.01403', 'grad_norm': '0.1982', 'learning_rate': '6.979e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 613732, 'num_attended_tokens_seen': '1.166e+07', 'entropy': '0.02024', 'mean_token_accuracy': '0.9931', 'epoch': '0.3272'}
+{'loss': '0.01565', 'grad_norm': '0.00119', 'learning_rate': '6.93e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 619265, 'num_attended_tokens_seen': '1.176e+07', 'entropy': '0.02367', 'mean_token_accuracy': '0.9924', 'epoch': '0.33'}
+{'loss': '0.01046', 'grad_norm': '0.0006828', 'learning_rate': '6.88e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 625005, 'num_attended_tokens_seen': '1.186e+07', 'entropy': '0.01585', 'mean_token_accuracy': '0.996', 'epoch': '0.3328'}
+{'loss': '0.00181', 'grad_norm': '0.0007973', 'learning_rate': '6.83e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 629817, 'num_attended_tokens_seen': '1.196e+07', 'entropy': '0.004019', 'mean_token_accuracy': '0.9992', 'epoch': '0.3356'}
+[INFO|tokenization_utils_base.py:2154] 2026-12-08 17:56:31,090 >> tokenizer config file saved in /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-600/tokenizer_config.json
+[INFO|processing_utils.py:1257] 2026-12-08 17:56:32,113 >> chat template saved in /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-600/chat_template.jinja
+[INFO|processing_utils.py:1278] 2026-12-08 17:56:32,114 >> processor saved in /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-600/processor_config.json
+12/08/2026 17:56:32 - INFO - halo.checkpoint.parallel.adapters - Saved PEFT adapters to /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-600
+12/08/2026 17:56:32 - INFO - halo.checkpoint.parallel.sidecars - ✓ Persisted LR scheduler to /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-600
+{'loss': '0.004968', 'grad_norm': '0.001953', 'learning_rate': '6.779e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 634783, 'num_attended_tokens_seen': '1.206e+07', 'entropy': '0.007734', 'mean_token_accuracy': '0.9978', 'epoch': '0.3384'}
+{'loss': '0.01286', 'grad_norm': '0.1797', 'learning_rate': '6.729e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 640493, 'num_attended_tokens_seen': '1.216e+07', 'entropy': '0.01924', 'mean_token_accuracy': '0.994', 'epoch': '0.3412'}
+{'loss': '0.01013', 'grad_norm': '0.002945', 'learning_rate': '6.678e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 646133, 'num_attended_tokens_seen': '1.225e+07', 'entropy': '0.01762', 'mean_token_accuracy': '0.9966', 'epoch': '0.344'}
+{'loss': '0.01993', 'grad_norm': '0.2871', 'learning_rate': '6.627e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 651913, 'num_attended_tokens_seen': '1.235e+07', 'entropy': '0.0184', 'mean_token_accuracy': '0.9939', 'epoch': '0.3468'}
+{'loss': '0.01662', 'grad_norm': '0.2676', 'learning_rate': '6.576e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 657611, 'num_attended_tokens_seen': '1.245e+07', 'entropy': '0.02067', 'mean_token_accuracy': '0.9935', 'epoch': '0.3496'}
+{'loss': '0.01061', 'grad_norm': '0.4551', 'learning_rate': '6.525e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 662786, 'num_attended_tokens_seen': '1.255e+07', 'entropy': '0.01641', 'mean_token_accuracy': '0.995', 'epoch': '0.3523'}
+{'loss': '0.008034', 'grad_norm': '0.1992', 'learning_rate': '6.473e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 668036, 'num_attended_tokens_seen': '1.265e+07', 'entropy': '0.01341', 'mean_token_accuracy': '0.9971', 'epoch': '0.3551'}
+{'loss': '0.01805', 'grad_norm': '0.248', 'learning_rate': '6.421e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 674213, 'num_attended_tokens_seen': '1.275e+07', 'entropy': '0.03026', 'mean_token_accuracy': '0.994', 'epoch': '0.3579'}
+{'loss': '0.0005784', 'grad_norm': '0.0006599', 'learning_rate': '6.37e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 678957, 'num_attended_tokens_seen': '1.285e+07', 'entropy': '0.001404', 'mean_token_accuracy': '0.9998', 'epoch': '0.3607'}
+{'loss': '0.0001588', 'grad_norm': '0.001831', 'learning_rate': '6.318e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 683651, 'num_attended_tokens_seen': '1.296e+07', 'entropy': '0.0004867', 'mean_token_accuracy': '1', 'epoch': '0.3635'}
+{'loss': '0.0292', 'grad_norm': '0.1895', 'learning_rate': '6.265e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 690468, 'num_attended_tokens_seen': '1.305e+07', 'entropy': '0.04027', 'mean_token_accuracy': '0.9878', 'epoch': '0.3663'}
+{'loss': '0.007112', 'grad_norm': '0.000721', 'learning_rate': '6.213e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 695771, 'num_attended_tokens_seen': '1.316e+07', 'entropy': '0.009769', 'mean_token_accuracy': '0.9966', 'epoch': '0.3691'}
+{'loss': '0.006741', 'grad_norm': '0.00383', 'learning_rate': '6.161e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 700740, 'num_attended_tokens_seen': '1.325e+07', 'entropy': '0.008291', 'mean_token_accuracy': '0.9972', 'epoch': '0.3719'}
+{'loss': '0.01079', 'grad_norm': '0.3242', 'learning_rate': '6.108e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 706314, 'num_attended_tokens_seen': '1.335e+07', 'entropy': '0.01654', 'mean_token_accuracy': '0.9953', 'epoch': '0.3747'}
+{'loss': '0.005482', 'grad_norm': '0.01648', 'learning_rate': '6.055e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 711291, 'num_attended_tokens_seen': '1.345e+07', 'entropy': '0.009392', 'mean_token_accuracy': '0.9978', 'epoch': '0.3775'}
+{'loss': '0.009092', 'grad_norm': '0.01099', 'learning_rate': '6.003e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 716736, 'num_attended_tokens_seen': '1.355e+07', 'entropy': '0.01201', 'mean_token_accuracy': '0.9958', 'epoch': '0.3803'}
+{'loss': '0.01594', 'grad_norm': '0.001373', 'learning_rate': '5.95e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 721793, 'num_attended_tokens_seen': '1.365e+07', 'entropy': '0.02023', 'mean_token_accuracy': '0.9931', 'epoch': '0.3831'}
+{'loss': '0.007688', 'grad_norm': '0.001823', 'learning_rate': '5.897e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 727125, 'num_attended_tokens_seen': '1.375e+07', 'entropy': '0.008348', 'mean_token_accuracy': '0.9968', 'epoch': '0.3859'}
+                                                  {'loss': '0.009977', 'grad_norm': '0.007629', 'learning_rate': '5.843e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 732606, 'num_attended_tokens_seen': '1.385e+07', 'entropy': '0.01539', 'mean_token_accuracy': '0.9962', 'epoch': '0.3887'}
+{'loss': '0.01334', 'grad_norm': '0.000885', 'learning_rate': '5.79e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 738222, 'num_attended_tokens_seen': '1.395e+07', 'entropy': '0.02225', 'mean_token_accuracy': '0.9941', 'epoch': '0.3915'}
+{'loss': '0.008122', 'grad_norm': '0.0199', 'learning_rate': '5.737e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 743373, 'num_attended_tokens_seen': '1.405e+07', 'entropy': '0.0115', 'mean_token_accuracy': '0.9961', 'epoch': '0.3943'}
+{'loss': '0.002957', 'grad_norm': '0.001801', 'learning_rate': '5.683e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 748336, 'num_attended_tokens_seen': '1.415e+07', 'entropy': '0.005605', 'mean_token_accuracy': '0.9988', 'epoch': '0.3971'}
+{'loss': '0.001932', 'grad_norm': '0.01508', 'learning_rate': '5.63e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 753242, 'num_attended_tokens_seen': '1.425e+07', 'entropy': '0.003811', 'mean_token_accuracy': '0.9994', 'epoch': '0.3999'}
+{'loss': '0.004495', 'grad_norm': '0.0001764', 'learning_rate': '5.576e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 757945, 'num_attended_tokens_seen': '1.436e+07', 'entropy': '0.007995', 'mean_token_accuracy': '0.9983', 'epoch': '0.4027'}
+{'loss': '0.005842', 'grad_norm': '0.1738', 'learning_rate': '5.523e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 762755, 'num_attended_tokens_seen': '1.446e+07', 'entropy': '0.007574', 'mean_token_accuracy': '0.9979', 'epoch': '0.4055'}
+{'loss': '0.00324', 'grad_norm': '0.1641', 'learning_rate': '5.469e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 767606, 'num_attended_tokens_seen': '1.456e+07', 'entropy': '0.004959', 'mean_token_accuracy': '0.9984', 'epoch': '0.4083'}
+{'loss': '0.02063', 'grad_norm': '0.2676', 'learning_rate': '5.415e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 773219, 'num_attended_tokens_seen': '1.466e+07', 'entropy': '0.0291', 'mean_token_accuracy': '0.9913', 'epoch': '0.4111'}
+{'loss': '0.004765', 'grad_norm': '0.2256', 'learning_rate': '5.361e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 777652, 'num_attended_tokens_seen': '1.475e+07', 'entropy': '0.004926', 'mean_token_accuracy': '0.9986', 'epoch': '0.4139'}
+{'loss': '0.002819', 'grad_norm': '0.1494', 'learning_rate': '5.307e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 782347, 'num_attended_tokens_seen': '1.485e+07', 'entropy': '0.00428', 'mean_token_accuracy': '0.9985', 'epoch': '0.4167'}
+{'loss': '0.008601', 'grad_norm': '0.1338', 'learning_rate': '5.254e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 787696, 'num_attended_tokens_seen': '1.495e+07', 'entropy': '0.01161', 'mean_token_accuracy': '0.9957', 'epoch': '0.4195'}
+{'loss': '0.005012', 'grad_norm': '0.2578', 'learning_rate': '5.2e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 792754, 'num_attended_tokens_seen': '1.505e+07', 'entropy': '0.007994', 'mean_token_accuracy': '0.9972', 'epoch': '0.4223'}
+{'loss': '0.00621', 'grad_norm': '0.0481', 'learning_rate': '5.146e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 797380, 'num_attended_tokens_seen': '1.515e+07', 'entropy': '0.005299', 'mean_token_accuracy': '0.9981', 'epoch': '0.4251'}
+{'loss': '0.00778', 'grad_norm': '0.1396', 'learning_rate': '5.092e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 802631, 'num_attended_tokens_seen': '1.525e+07', 'entropy': '0.009787', 'mean_token_accuracy': '0.997', 'epoch': '0.4279'}
+{'loss': '0.002083', 'grad_norm': '0.03015', 'learning_rate': '5.038e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 807284, 'num_attended_tokens_seen': '1.535e+07', 'entropy': '0.002978', 'mean_token_accuracy': '0.9989', 'epoch': '0.4306'}
+{'loss': '0.007851', 'grad_norm': '0.002213', 'learning_rate': '4.984e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 812358, 'num_attended_tokens_seen': '1.545e+07', 'entropy': '0.01191', 'mean_token_accuracy': '0.9965', 'epoch': '0.4334'}
+{'loss': '0.0125', 'grad_norm': '0.1631', 'learning_rate': '4.93e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 817905, 'num_attended_tokens_seen': '1.555e+07', 'entropy': '0.01758', 'mean_token_accuracy': '0.995', 'epoch': '0.4362'}
+{'loss': '0.006453', 'grad_norm': '0.01404', 'learning_rate': '4.876e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 823154, 'num_attended_tokens_seen': '1.565e+07', 'entropy': '0.01224', 'mean_token_accuracy': '0.9975', 'epoch': '0.439'}
+{'loss': '0.004968', 'grad_norm': '0.001984', 'learning_rate': '4.822e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 828007, 'num_attended_tokens_seen': '1.574e+07', 'entropy': '0.006443', 'mean_token_accuracy': '0.9977', 'epoch': '0.4418'}
+{'loss': '0.005755', 'grad_norm': '0.2188', 'learning_rate': '4.768e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 833064, 'num_attended_tokens_seen': '1.584e+07', 'entropy': '0.0101', 'mean_token_accuracy': '0.9978', 'epoch': '0.4446'}
+{'loss': '0.002999', 'grad_norm': '0.01263', 'learning_rate': '4.714e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 838128, 'num_attended_tokens_seen': '1.594e+07', 'entropy': '0.004743', 'mean_token_accuracy': '0.9988', 'epoch': '0.4474'}
+[INFO|tokenization_utils_base.py:2154] 2026-12-08 18:03:05,994 >> tokenizer config file saved in /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-800/tokenizer_config.json
+[INFO|processing_utils.py:1257] 2026-12-08 18:03:07,771 >> chat template saved in /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-800/chat_template.jinja
+[INFO|processing_utils.py:1278] 2026-12-08 18:03:07,773 >> processor saved in /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-800/processor_config.json
+12/08/2026 18:03:08 - INFO - halo.checkpoint.parallel.adapters - Saved PEFT adapters to /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-800
+12/08/2026 18:03:08 - INFO - halo.checkpoint.parallel.sidecars - ✓ Persisted LR scheduler to /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-800
+{'loss': '0.01505', 'grad_norm': '0.21', 'learning_rate': '4.66e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 843616, 'num_attended_tokens_seen': '1.604e+07', 'entropy': '0.01643', 'mean_token_accuracy': '0.9934', 'epoch': '0.4502'}
+{'loss': '0.00328', 'grad_norm': '0.0271', 'learning_rate': '4.606e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 848403, 'num_attended_tokens_seen': '1.614e+07', 'entropy': '0.006343', 'mean_token_accuracy': '0.9992', 'epoch': '0.453'}
+{'loss': '0.008841', 'grad_norm': '0.01422', 'learning_rate': '4.553e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 854061, 'num_attended_tokens_seen': '1.624e+07', 'entropy': '0.01588', 'mean_token_accuracy': '0.997', 'epoch': '0.4558'}
+{'loss': '0.005908', 'grad_norm': '0.1816', 'learning_rate': '4.499e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 859452, 'num_attended_tokens_seen': '1.634e+07', 'entropy': '0.009822', 'mean_token_accuracy': '0.9987', 'epoch': '0.4586'}
+{'loss': '0.01573', 'grad_norm': '0.103', 'learning_rate': '4.445e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 864906, 'num_attended_tokens_seen': '1.644e+07', 'entropy': '0.03079', 'mean_token_accuracy': '0.9945', 'epoch': '0.4614'}
+{'loss': '0.007384', 'grad_norm': '0.2061', 'learning_rate': '4.392e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 870069, 'num_attended_tokens_seen': '1.653e+07', 'entropy': '0.01165', 'mean_token_accuracy': '0.9975', 'epoch': '0.4642'}
+{'loss': '0.005219', 'grad_norm': '0.001366', 'learning_rate': '4.338e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 875160, 'num_attended_tokens_seen': '1.663e+07', 'entropy': '0.009115', 'mean_token_accuracy': '0.9971', 'epoch': '0.467'}
+{'loss': '0.001623', 'grad_norm': '0.01019', 'learning_rate': '4.285e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 879579, 'num_attended_tokens_seen': '1.674e+07', 'entropy': '0.001289', 'mean_token_accuracy': '0.9995', 'epoch': '0.4698'}
+{'loss': '0.006588', 'grad_norm': '0.001411', 'learning_rate': '4.231e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 884722, 'num_attended_tokens_seen': '1.684e+07', 'entropy': '0.009896', 'mean_token_accuracy': '0.9967', 'epoch': '0.4726'}
+{'loss': '0.003109', 'grad_norm': '0.001312', 'learning_rate': '4.178e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 889651, 'num_attended_tokens_seen': '1.694e+07', 'entropy': '0.006292', 'mean_token_accuracy': '0.9984', 'epoch': '0.4754'}
+{'loss': '0.002123', 'grad_norm': '0.0009575', 'learning_rate': '4.125e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 894648, 'num_attended_tokens_seen': '1.704e+07', 'entropy': '0.003242', 'mean_token_accuracy': '0.999', 'epoch': '0.4782'}
+{'loss': '0.005442', 'grad_norm': '0.02087', 'learning_rate': '4.072e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 899813, 'num_attended_tokens_seen': '1.714e+07', 'entropy': '0.009591', 'mean_token_accuracy': '0.9973', 'epoch': '0.481'}
+{'loss': '0.01108', 'grad_norm': '0.3828', 'learning_rate': '4.019e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 905126, 'num_attended_tokens_seen': '1.725e+07', 'entropy': '0.01392', 'mean_token_accuracy': '0.9947', 'epoch': '0.4838'}
+{'loss': '0.005756', 'grad_norm': '0.2559', 'learning_rate': '3.966e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 910394, 'num_attended_tokens_seen': '1.735e+07', 'entropy': '0.008944', 'mean_token_accuracy': '0.9981', 'epoch': '0.4866'}
+{'loss': '0.01232', 'grad_norm': '0.0009155', 'learning_rate': '3.913e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 916147, 'num_attended_tokens_seen': '1.745e+07', 'entropy': '0.01677', 'mean_token_accuracy': '0.9951', 'epoch': '0.4894'}
+{'loss': '0.007531', 'grad_norm': '0.3691', 'learning_rate': '3.86e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 921373, 'num_attended_tokens_seen': '1.755e+07', 'entropy': '0.01254', 'mean_token_accuracy': '0.9966', 'epoch': '0.4922'}
+{'loss': '0.006864', 'grad_norm': '0.004333', 'learning_rate': '3.808e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 926509, 'num_attended_tokens_seen': '1.765e+07', 'entropy': '0.01104', 'mean_token_accuracy': '0.9969', 'epoch': '0.495'}
+{'loss': '0.005566', 'grad_norm': '0.2793', 'learning_rate': '3.756e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 931689, 'num_attended_tokens_seen': '1.775e+07', 'entropy': '0.01126', 'mean_token_accuracy': '0.9979', 'epoch': '0.4978'}
+{'loss': '0.003328', 'grad_norm': '0.3652', 'learning_rate': '3.703e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 936636, 'num_attended_tokens_seen': '1.785e+07', 'entropy': '0.004114', 'mean_token_accuracy': '0.9984', 'epoch': '0.5006'}
+{'loss': '0.009605', 'grad_norm': '0.0009193', 'learning_rate': '3.651e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 941766, 'num_attended_tokens_seen': '1.794e+07', 'entropy': '0.01322', 'mean_token_accuracy': '0.9957', 'epoch': '0.5034'}
+{'loss': '0.005852', 'grad_norm': '0.0752', 'learning_rate': '3.599e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 946775, 'num_attended_tokens_seen': '1.804e+07', 'entropy': '0.007501', 'mean_token_accuracy': '0.9976', 'epoch': '0.5062'}
+{'loss': '0.008245', 'grad_norm': '0.2559', 'learning_rate': '3.548e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 951949, 'num_attended_tokens_seen': '1.814e+07', 'entropy': '0.01535', 'mean_token_accuracy': '0.9965', 'epoch': '0.5089'}
+{'loss': '0.001205', 'grad_norm': '0.09766', 'learning_rate': '3.496e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 956823, 'num_attended_tokens_seen': '1.824e+07', 'entropy': '0.002809', 'mean_token_accuracy': '0.9996', 'epoch': '0.5117'}
+{'loss': '0.007396', 'grad_norm': '0.001228', 'learning_rate': '3.445e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 961777, 'num_attended_tokens_seen': '1.835e+07', 'entropy': '0.008677', 'mean_token_accuracy': '0.997', 'epoch': '0.5145'}
+{'loss': '0.007463', 'grad_norm': '0.04053', 'learning_rate': '3.393e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 967278, 'num_attended_tokens_seen': '1.844e+07', 'entropy': '0.01597', 'mean_token_accuracy': '0.9982', 'epoch': '0.5173'}
+{'loss': '0.0002899', 'grad_norm': '0.08545', 'learning_rate': '3.342e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 971919, 'num_attended_tokens_seen': '1.854e+07', 'entropy': '0.0005476', 'mean_token_accuracy': '0.9998', 'epoch': '0.5201'}
+{'loss': '0.002278', 'grad_norm': '0.0009613', 'learning_rate': '3.292e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 976839, 'num_attended_tokens_seen': '1.865e+07', 'entropy': '0.004833', 'mean_token_accuracy': '0.9992', 'epoch': '0.5229'}
+{'loss': '0.008234', 'grad_norm': '0.1562', 'learning_rate': '3.241e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 982019, 'num_attended_tokens_seen': '1.875e+07', 'entropy': '0.01307', 'mean_token_accuracy': '0.9971', 'epoch': '0.5257'}
+{'loss': '0.003852', 'grad_norm': '0.002136', 'learning_rate': '3.191e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 986796, 'num_attended_tokens_seen': '1.885e+07', 'entropy': '0.006112', 'mean_token_accuracy': '0.9979', 'epoch': '0.5285'}
+{'loss': '0.0004067', 'grad_norm': '0.005646', 'learning_rate': '3.14e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 991152, 'num_attended_tokens_seen': '1.895e+07', 'entropy': '0.0008965', 'mean_token_accuracy': '1', 'epoch': '0.5313'}
+{'loss': '0.006004', 'grad_norm': '0.07031', 'learning_rate': '3.09e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 996074, 'num_attended_tokens_seen': '1.904e+07', 'entropy': '0.01014', 'mean_token_accuracy': '0.9972', 'epoch': '0.5341'}
+{'loss': '0.006655', 'grad_norm': '0.0008774', 'learning_rate': '3.041e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1001548, 'num_attended_tokens_seen': '1.914e+07', 'entropy': '0.01222', 'mean_token_accuracy': '0.9982', 'epoch': '0.5369'}
+{'loss': '0.01637', 'grad_norm': '0.2041', 'learning_rate': '2.991e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1006726, 'num_attended_tokens_seen': '1.923e+07', 'entropy': '0.03075', 'mean_token_accuracy': '0.9946', 'epoch': '0.5397'}
+{'loss': '0.007078', 'grad_norm': '0.0005264', 'learning_rate': '2.942e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1011904, 'num_attended_tokens_seen': '1.933e+07', 'entropy': '0.01027', 'mean_token_accuracy': '0.9971', 'epoch': '0.5425'}
+{'loss': '0.009863', 'grad_norm': '0.2656', 'learning_rate': '2.893e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1017623, 'num_attended_tokens_seen': '1.943e+07', 'entropy': '0.01571', 'mean_token_accuracy': '0.9976', 'epoch': '0.5453'}
+{'loss': '0.009607', 'grad_norm': '0.3262', 'learning_rate': '2.844e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1022915, 'num_attended_tokens_seen': '1.953e+07', 'entropy': '0.01536', 'mean_token_accuracy': '0.9951', 'epoch': '0.5481'}
+{'loss': '0.009244', 'grad_norm': '0.004517', 'learning_rate': '2.795e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1028401, 'num_attended_tokens_seen': '1.963e+07', 'entropy': '0.0146', 'mean_token_accuracy': '0.9934', 'epoch': '0.5509'}
+{'loss': '0.01199', 'grad_norm': '0.3516', 'learning_rate': '2.747e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1033965, 'num_attended_tokens_seen': '1.973e+07', 'entropy': '0.01847', 'mean_token_accuracy': '0.995', 'epoch': '0.5537'}
+{'loss': '0.01407', 'grad_norm': '0.2832', 'learning_rate': '2.699e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1040339, 'num_attended_tokens_seen': '1.982e+07', 'entropy': '0.02028', 'mean_token_accuracy': '0.9939', 'epoch': '0.5565'}
+{'loss': '0.0008116', 'grad_norm': '0.0009842', 'learning_rate': '2.651e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1044849, 'num_attended_tokens_seen': '1.992e+07', 'entropy': '0.0005124', 'mean_token_accuracy': '0.9998', 'epoch': '0.5593'}
+[INFO|tokenization_utils_base.py:2154] 2026-12-08 18:09:00,791 >> tokenizer config file saved in /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-1000/tokenizer_config.json
+[INFO|processing_utils.py:1257] 2026-12-08 18:09:02,016 >> chat template saved in /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-1000/chat_template.jinja
+[INFO|processing_utils.py:1278] 2026-12-08 18:09:02,017 >> processor saved in /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-1000/processor_config.json
+12/08/2026 18:09:02 - INFO - halo.checkpoint.parallel.adapters - Saved PEFT adapters to /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-1000
+12/08/2026 18:09:02 - INFO - halo.checkpoint.parallel.sidecars - ✓ Persisted LR scheduler to /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-1000
+{'loss': '0.01064', 'grad_norm': '0.3867', 'learning_rate': '2.604e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1050347, 'num_attended_tokens_seen': '2.002e+07', 'entropy': '0.01693', 'mean_token_accuracy': '0.9964', 'epoch': '0.5621'}
+{'loss': '0.0119', 'grad_norm': '0.3477', 'learning_rate': '2.556e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1056307, 'num_attended_tokens_seen': '2.012e+07', 'entropy': '0.01981', 'mean_token_accuracy': '0.9961', 'epoch': '0.5649'}
+{'loss': '0.009601', 'grad_norm': '0.001282', 'learning_rate': '2.509e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1061918, 'num_attended_tokens_seen': '2.022e+07', 'entropy': '0.01558', 'mean_token_accuracy': '0.9968', 'epoch': '0.5677'}
+{'loss': '0.007005', 'grad_norm': '0.002701', 'learning_rate': '2.463e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1066907, 'num_attended_tokens_seen': '2.031e+07', 'entropy': '0.01165', 'mean_token_accuracy': '0.9966', 'epoch': '0.5705'}
+{'loss': '0.01435', 'grad_norm': '0.2412', 'learning_rate': '2.416e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1072878, 'num_attended_tokens_seen': '2.041e+07', 'entropy': '0.01912', 'mean_token_accuracy': '0.9943', 'epoch': '0.5733'}
+{'loss': '0.004688', 'grad_norm': '0.0008316', 'learning_rate': '2.37e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1078208, 'num_attended_tokens_seen': '2.051e+07', 'entropy': '0.007617', 'mean_token_accuracy': '0.9976', 'epoch': '0.5761'}
+{'loss': '0.01039', 'grad_norm': '0.2539', 'learning_rate': '2.325e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1083752, 'num_attended_tokens_seen': '2.061e+07', 'entropy': '0.01729', 'mean_token_accuracy': '0.9957', 'epoch': '0.5789'}
+{'loss': '0.003915', 'grad_norm': '0.2109', 'learning_rate': '2.279e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1088808, 'num_attended_tokens_seen': '2.071e+07', 'entropy': '0.00648', 'mean_token_accuracy': '0.9984', 'epoch': '0.5817'}
+{'loss': '0.01036', 'grad_norm': '0.2451', 'learning_rate': '2.234e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1094315, 'num_attended_tokens_seen': '2.081e+07', 'entropy': '0.0154', 'mean_token_accuracy': '0.9955', 'epoch': '0.5845'}
+{'loss': '0.006793', 'grad_norm': '0.2148', 'learning_rate': '2.189e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1099990, 'num_attended_tokens_seen': '2.091e+07', 'entropy': '0.01126', 'mean_token_accuracy': '0.9968', 'epoch': '0.5872'}
+{'loss': '0.003771', 'grad_norm': '0.1992', 'learning_rate': '2.145e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1104972, 'num_attended_tokens_seen': '2.101e+07', 'entropy': '0.005532', 'mean_token_accuracy': '0.9982', 'epoch': '0.59'}
+{'loss': '0.007631', 'grad_norm': '0.4141', 'learning_rate': '2.101e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1110009, 'num_attended_tokens_seen': '2.111e+07', 'entropy': '0.009609', 'mean_token_accuracy': '0.9976', 'epoch': '0.5928'}
+{'loss': '0.009385', 'grad_norm': '0.1465', 'learning_rate': '2.057e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1116173, 'num_attended_tokens_seen': '2.121e+07', 'entropy': '0.01563', 'mean_token_accuracy': '0.9969', 'epoch': '0.5956'}
+{'loss': '0.000134', 'grad_norm': '0.0004997', 'learning_rate': '2.013e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1120694, 'num_attended_tokens_seen': '2.131e+07', 'entropy': '0.0005412', 'mean_token_accuracy': '1', 'epoch': '0.5984'}
+{'loss': '0.004169', 'grad_norm': '0.1484', 'learning_rate': '1.97e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1126041, 'num_attended_tokens_seen': '2.141e+07', 'entropy': '0.008439', 'mean_token_accuracy': '0.9989', 'epoch': '0.6012'}
+{'loss': '0.0006132', 'grad_norm': '0.002716', 'learning_rate': '1.927e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1130696, 'num_attended_tokens_seen': '2.151e+07', 'entropy': '0.000861', 'mean_token_accuracy': '0.9998', 'epoch': '0.604'}
+{'loss': '0.01116', 'grad_norm': '0.001335', 'learning_rate': '1.885e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1136566, 'num_attended_tokens_seen': '2.161e+07', 'entropy': '0.01869', 'mean_token_accuracy': '0.9942', 'epoch': '0.6068'}
+{'loss': '0.005802', 'grad_norm': '0.248', 'learning_rate': '1.843e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1141781, 'num_attended_tokens_seen': '2.171e+07', 'entropy': '0.009241', 'mean_token_accuracy': '0.9977', 'epoch': '0.6096'}
+{'loss': '0.01247', 'grad_norm': '0.03296', 'learning_rate': '1.801e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1147133, 'num_attended_tokens_seen': '2.181e+07', 'entropy': '0.01736', 'mean_token_accuracy': '0.9953', 'epoch': '0.6124'}
+                                                   {'loss': '0.0165', 'grad_norm': '0.1982', 'learning_rate': '1.76e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1153796, 'num_attended_tokens_seen': '2.19e+07', 'entropy': '0.03217', 'mean_token_accuracy': '0.9928', 'epoch': '0.6152'}
+{'loss': '0.007281', 'grad_norm': '0.1328', 'learning_rate': '1.719e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1159091, 'num_attended_tokens_seen': '2.2e+07', 'entropy': '0.01095', 'mean_token_accuracy': '0.9962', 'epoch': '0.618'}
+{'loss': '0.01084', 'grad_norm': '0.0004101', 'learning_rate': '1.678e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1164941, 'num_attended_tokens_seen': '2.21e+07', 'entropy': '0.01709', 'mean_token_accuracy': '0.9952', 'epoch': '0.6208'}
+{'loss': '0.01117', 'grad_norm': '0.09814', 'learning_rate': '1.638e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1170147, 'num_attended_tokens_seen': '2.22e+07', 'entropy': '0.01203', 'mean_token_accuracy': '0.9964', 'epoch': '0.6236'}
+{'loss': '0.02191', 'grad_norm': '0.2266', 'learning_rate': '1.599e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1176420, 'num_attended_tokens_seen': '2.229e+07', 'entropy': '0.03824', 'mean_token_accuracy': '0.9914', 'epoch': '0.6264'}
+{'loss': '0.01177', 'grad_norm': '0.2002', 'learning_rate': '1.559e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1182290, 'num_attended_tokens_seen': '2.239e+07', 'entropy': '0.02404', 'mean_token_accuracy': '0.9968', 'epoch': '0.6292'}
+{'loss': '0.003207', 'grad_norm': '0.0007401', 'learning_rate': '1.52e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1187089, 'num_attended_tokens_seen': '2.249e+07', 'entropy': '0.006068', 'mean_token_accuracy': '0.9992', 'epoch': '0.632'}
+{'loss': '0.01351', 'grad_norm': '0.1875', 'learning_rate': '1.482e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1193340, 'num_attended_tokens_seen': '2.259e+07', 'entropy': '0.02318', 'mean_token_accuracy': '0.9944', 'epoch': '0.6348'}
+{'loss': '0.002882', 'grad_norm': '0.09229', 'learning_rate': '1.444e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1198142, 'num_attended_tokens_seen': '2.269e+07', 'entropy': '0.002451', 'mean_token_accuracy': '0.9994', 'epoch': '0.6376'}
+{'loss': '0.01113', 'grad_norm': '0.02869', 'learning_rate': '1.406e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1203730, 'num_attended_tokens_seen': '2.279e+07', 'entropy': '0.01552', 'mean_token_accuracy': '0.9945', 'epoch': '0.6404'}
+{'loss': '0.007686', 'grad_norm': '0.2266', 'learning_rate': '1.368e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1209238, 'num_attended_tokens_seen': '2.289e+07', 'entropy': '0.01146', 'mean_token_accuracy': '0.9978', 'epoch': '0.6432'}
+{'loss': '0.008434', 'grad_norm': '0.0008469', 'learning_rate': '1.332e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1214697, 'num_attended_tokens_seen': '2.299e+07', 'entropy': '0.01084', 'mean_token_accuracy': '0.9962', 'epoch': '0.646'}
+{'loss': '0.006766', 'grad_norm': '0.1377', 'learning_rate': '1.295e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1220121, 'num_attended_tokens_seen': '2.309e+07', 'entropy': '0.01167', 'mean_token_accuracy': '0.9978', 'epoch': '0.6488'}
+{'loss': '0.004743', 'grad_norm': '0.003799', 'learning_rate': '1.259e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1225218, 'num_attended_tokens_seen': '2.319e+07', 'entropy': '0.009385', 'mean_token_accuracy': '0.9978', 'epoch': '0.6516'}
+{'loss': '0.01899', 'grad_norm': '0.2773', 'learning_rate': '1.224e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1231756, 'num_attended_tokens_seen': '2.329e+07', 'entropy': '0.0319', 'mean_token_accuracy': '0.9931', 'epoch': '0.6544'}
+{'loss': '0.005425', 'grad_norm': '0.001221', 'learning_rate': '1.188e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1237147, 'num_attended_tokens_seen': '2.338e+07', 'entropy': '0.01083', 'mean_token_accuracy': '0.9976', 'epoch': '0.6572'}
+{'loss': '0.00237', 'grad_norm': '0.0002441', 'learning_rate': '1.154e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1242213, 'num_attended_tokens_seen': '2.348e+07', 'entropy': '0.004936', 'mean_token_accuracy': '0.9992', 'epoch': '0.66'}
+{'loss': '0.003306', 'grad_norm': '0.005402', 'learning_rate': '1.119e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1247046, 'num_attended_tokens_seen': '2.359e+07', 'entropy': '0.004085', 'mean_token_accuracy': '0.9988', 'epoch': '0.6628'}
+{'loss': '0.005455', 'grad_norm': '0.001823', 'learning_rate': '1.086e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1252510, 'num_attended_tokens_seen': '2.369e+07', 'entropy': '0.01056', 'mean_token_accuracy': '0.998', 'epoch': '0.6655'}
+{'loss': '0.01115', 'grad_norm': '0.124', 'learning_rate': '1.052e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1258322, 'num_attended_tokens_seen': '2.379e+07', 'entropy': '0.02325', 'mean_token_accuracy': '0.9954', 'epoch': '0.6683'}
+{'loss': '0.003303', 'grad_norm': '0.002396', 'learning_rate': '1.019e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1263456, 'num_attended_tokens_seen': '2.389e+07', 'entropy': '0.006115', 'mean_token_accuracy': '0.9984', 'epoch': '0.6711'}
+[INFO|tokenization_utils_base.py:2154] 2026-12-08 18:14:24,232 >> tokenizer config file saved in /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-1200/tokenizer_config.json
+[INFO|processing_utils.py:1257] 2026-12-08 18:14:24,579 >> chat template saved in /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-1200/chat_template.jinja
+[INFO|processing_utils.py:1278] 2026-12-08 18:14:24,581 >> processor saved in /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-1200/processor_config.json
+12/08/2026 18:14:24 - INFO - halo.checkpoint.parallel.adapters - Saved PEFT adapters to /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-1200
+12/08/2026 18:14:24 - INFO - halo.checkpoint.parallel.sidecars - ✓ Persisted LR scheduler to /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-1200
+{'loss': '0.011', 'grad_norm': '0.1533', 'learning_rate': '9.869e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1269421, 'num_attended_tokens_seen': '2.398e+07', 'entropy': '0.01939', 'mean_token_accuracy': '0.9972', 'epoch': '0.6739'}
+{'loss': '0.004524', 'grad_norm': '0.1094', 'learning_rate': '9.549e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1274336, 'num_attended_tokens_seen': '2.408e+07', 'entropy': '0.00566', 'mean_token_accuracy': '0.9984', 'epoch': '0.6767'}
+{'loss': '0.008116', 'grad_norm': '0.2598', 'learning_rate': '9.234e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1280037, 'num_attended_tokens_seen': '2.418e+07', 'entropy': '0.01553', 'mean_token_accuracy': '0.9965', 'epoch': '0.6795'}
+{'loss': '0.008535', 'grad_norm': '0.03857', 'learning_rate': '8.924e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1285636, 'num_attended_tokens_seen': '2.428e+07', 'entropy': '0.01403', 'mean_token_accuracy': '0.9966', 'epoch': '0.6823'}
+{'loss': '0.003097', 'grad_norm': '0.008911', 'learning_rate': '8.619e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1290423, 'num_attended_tokens_seen': '2.438e+07', 'entropy': '0.003462', 'mean_token_accuracy': '0.9994', 'epoch': '0.6851'}
+{'loss': '0.00929', 'grad_norm': '0.001282', 'learning_rate': '8.318e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1295513, 'num_attended_tokens_seen': '2.448e+07', 'entropy': '0.01145', 'mean_token_accuracy': '0.9963', 'epoch': '0.6879'}
+{'loss': '0.01168', 'grad_norm': '0.2539', 'learning_rate': '8.022e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1301572, 'num_attended_tokens_seen': '2.457e+07', 'entropy': '0.018', 'mean_token_accuracy': '0.9949', 'epoch': '0.6907'}
+{'loss': '0.002761', 'grad_norm': '0.2139', 'learning_rate': '7.732e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1306422, 'num_attended_tokens_seen': '2.467e+07', 'entropy': '0.003343', 'mean_token_accuracy': '0.9984', 'epoch': '0.6935'}
+{'loss': '0.01153', 'grad_norm': '0.0001917', 'learning_rate': '7.446e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1312526, 'num_attended_tokens_seen': '2.477e+07', 'entropy': '0.01971', 'mean_token_accuracy': '0.9931', 'epoch': '0.6963'}
+{'loss': '0.004483', 'grad_norm': '0.03345', 'learning_rate': '7.165e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1317526, 'num_attended_tokens_seen': '2.486e+07', 'entropy': '0.007475', 'mean_token_accuracy': '0.9982', 'epoch': '0.6991'}
+{'loss': '0.006379', 'grad_norm': '0.01758', 'learning_rate': '6.889e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1322658, 'num_attended_tokens_seen': '2.496e+07', 'entropy': '0.01159', 'mean_token_accuracy': '0.9982', 'epoch': '0.7019'}
+{'loss': '0.01335', 'grad_norm': '0.007202', 'learning_rate': '6.618e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1328604, 'num_attended_tokens_seen': '2.506e+07', 'entropy': '0.02336', 'mean_token_accuracy': '0.9945', 'epoch': '0.7047'}
+{'loss': '0.004329', 'grad_norm': '0.3008', 'learning_rate': '6.352e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1333487, 'num_attended_tokens_seen': '2.516e+07', 'entropy': '0.007284', 'mean_token_accuracy': '0.9982', 'epoch': '0.7075'}
+{'loss': '0.0008382', 'grad_norm': '0.05103', 'learning_rate': '6.091e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1338354, 'num_attended_tokens_seen': '2.526e+07', 'entropy': '0.001995', 'mean_token_accuracy': '0.9998', 'epoch': '0.7103'}
+{'loss': '0.004881', 'grad_norm': '0.1562', 'learning_rate': '5.836e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1343680, 'num_attended_tokens_seen': '2.536e+07', 'entropy': '0.008019', 'mean_token_accuracy': '0.9983', 'epoch': '0.7131'}
+{'loss': '0.005752', 'grad_norm': '0.09229', 'learning_rate': '5.585e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1349211, 'num_attended_tokens_seen': '2.546e+07', 'entropy': '0.009608', 'mean_token_accuracy': '0.9976', 'epoch': '0.7159'}
+{'loss': '0.004012', 'grad_norm': '0.009705', 'learning_rate': '5.34e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1354094, 'num_attended_tokens_seen': '2.556e+07', 'entropy': '0.00761', 'mean_token_accuracy': '0.9977', 'epoch': '0.7187'}
+{'loss': '0.007007', 'grad_norm': '0.1338', 'learning_rate': '5.1e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1359319, 'num_attended_tokens_seen': '2.565e+07', 'entropy': '0.01135', 'mean_token_accuracy': '0.9979', 'epoch': '0.7215'}
+{'loss': '0.005253', 'grad_norm': '0.1865', 'learning_rate': '4.865e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1364453, 'num_attended_tokens_seen': '2.576e+07', 'entropy': '0.008016', 'mean_token_accuracy': '0.9988', 'epoch': '0.7243'}
+{'loss': '0.004595', 'grad_norm': '0.1641', 'learning_rate': '4.635e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1369934, 'num_attended_tokens_seen': '2.586e+07', 'entropy': '0.009842', 'mean_token_accuracy': '0.998', 'epoch': '0.7271'}
+{'loss': '0.004299', 'grad_norm': '0.0001879', 'learning_rate': '4.411e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1375016, 'num_attended_tokens_seen': '2.596e+07', 'entropy': '0.00651', 'mean_token_accuracy': '0.9976', 'epoch': '0.7299'}
+{'loss': '0.005833', 'grad_norm': '0.04443', 'learning_rate': '4.192e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1380320, 'num_attended_tokens_seen': '2.606e+07', 'entropy': '0.008869', 'mean_token_accuracy': '0.9975', 'epoch': '0.7327'}
+{'loss': '0.0152', 'grad_norm': '0.2676', 'learning_rate': '3.978e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1386504, 'num_attended_tokens_seen': '2.616e+07', 'entropy': '0.0222', 'mean_token_accuracy': '0.9947', 'epoch': '0.7355'}
+{'loss': '0.01007', 'grad_norm': '0.1895', 'learning_rate': '3.77e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1392054, 'num_attended_tokens_seen': '2.625e+07', 'entropy': '0.01581', 'mean_token_accuracy': '0.9951', 'epoch': '0.7383'}
+{'loss': '0.00807', 'grad_norm': '0.3359', 'learning_rate': '3.567e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1397498, 'num_attended_tokens_seen': '2.635e+07', 'entropy': '0.01425', 'mean_token_accuracy': '0.9965', 'epoch': '0.7411'}
+{'loss': '0.01055', 'grad_norm': '0.1826', 'learning_rate': '3.37e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1402724, 'num_attended_tokens_seen': '2.645e+07', 'entropy': '0.01124', 'mean_token_accuracy': '0.9979', 'epoch': '0.7438'}
+{'loss': '0.003333', 'grad_norm': '0.01373', 'learning_rate': '3.177e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1407277, 'num_attended_tokens_seen': '2.655e+07', 'entropy': '0.003082', 'mean_token_accuracy': '0.9991', 'epoch': '0.7466'}
+{'loss': '0.009244', 'grad_norm': '0.0001478', 'learning_rate': '2.991e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1412682, 'num_attended_tokens_seen': '2.665e+07', 'entropy': '0.01458', 'mean_token_accuracy': '0.9976', 'epoch': '0.7494'}
+{'loss': '0.006593', 'grad_norm': '0.0001364', 'learning_rate': '2.81e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1417988, 'num_attended_tokens_seen': '2.675e+07', 'entropy': '0.01118', 'mean_token_accuracy': '0.9968', 'epoch': '0.7522'}
+{'loss': '0.00827', 'grad_norm': '0.0004921', 'learning_rate': '2.634e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1423363, 'num_attended_tokens_seen': '2.685e+07', 'entropy': '0.01191', 'mean_token_accuracy': '0.9965', 'epoch': '0.755'}
+{'loss': '0.009969', 'grad_norm': '0.08984', 'learning_rate': '2.464e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1428812, 'num_attended_tokens_seen': '2.695e+07', 'entropy': '0.01623', 'mean_token_accuracy': '0.9952', 'epoch': '0.7578'}
+{'loss': '0.006937', 'grad_norm': '0.3066', 'learning_rate': '2.299e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1433879, 'num_attended_tokens_seen': '2.704e+07', 'entropy': '0.0112', 'mean_token_accuracy': '0.9972', 'epoch': '0.7606'}
+{'loss': '0.00432', 'grad_norm': '0.1553', 'learning_rate': '2.14e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1439212, 'num_attended_tokens_seen': '2.714e+07', 'entropy': '0.00863', 'mean_token_accuracy': '0.9983', 'epoch': '0.7634'}
+{'loss': '0.00608', 'grad_norm': '0.2471', 'learning_rate': '1.987e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1444404, 'num_attended_tokens_seen': '2.725e+07', 'entropy': '0.01259', 'mean_token_accuracy': '0.9979', 'epoch': '0.7662'}
+{'loss': '0.002048', 'grad_norm': '0.01331', 'learning_rate': '1.839e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1449341, 'num_attended_tokens_seen': '2.735e+07', 'entropy': '0.00453', 'mean_token_accuracy': '0.9992', 'epoch': '0.769'}
+{'loss': '0.0003551', 'grad_norm': '0.06934', 'learning_rate': '1.697e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1454037, 'num_attended_tokens_seen': '2.745e+07', 'entropy': '0.0008308', 'mean_token_accuracy': '0.9998', 'epoch': '0.7718'}
+{'loss': '0.001966', 'grad_norm': '0.0008507', 'learning_rate': '1.56e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1458878, 'num_attended_tokens_seen': '2.756e+07', 'entropy': '0.002615', 'mean_token_accuracy': '0.9992', 'epoch': '0.7746'}
+{'loss': '0.003575', 'grad_norm': '0.2148', 'learning_rate': '1.429e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1463741, 'num_attended_tokens_seen': '2.766e+07', 'entropy': '0.006021', 'mean_token_accuracy': '0.9986', 'epoch': '0.7774'}
+{'loss': '0.007376', 'grad_norm': '0.2383', 'learning_rate': '1.304e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1469187, 'num_attended_tokens_seen': '2.775e+07', 'entropy': '0.01608', 'mean_token_accuracy': '0.9965', 'epoch': '0.7802'}
+{'loss': '0.005327', 'grad_norm': '0.0001774', 'learning_rate': '1.184e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1474086, 'num_attended_tokens_seen': '2.785e+07', 'entropy': '0.008813', 'mean_token_accuracy': '0.9984', 'epoch': '0.783'}
+[INFO|tokenization_utils_base.py:2154] 2026-12-08 18:19:45,346 >> tokenizer config file saved in /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-1400/tokenizer_config.json
+[INFO|processing_utils.py:1257] 2026-12-08 18:19:47,245 >> chat template saved in /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-1400/chat_template.jinja
+[INFO|processing_utils.py:1278] 2026-12-08 18:19:47,246 >> processor saved in /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-1400/processor_config.json
+12/08/2026 18:19:47 - INFO - halo.checkpoint.parallel.adapters - Saved PEFT adapters to /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-1400
+12/08/2026 18:19:47 - INFO - halo.checkpoint.parallel.sidecars - ✓ Persisted LR scheduler to /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-1400
+{'loss': '0.003452', 'grad_norm': '0.1953', 'learning_rate': '1.07e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1479087, 'num_attended_tokens_seen': '2.795e+07', 'entropy': '0.006091', 'mean_token_accuracy': '0.999', 'epoch': '0.7858'}
+{'loss': '0.004527', 'grad_norm': '0.1128', 'learning_rate': '9.621e-07', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1484247, 'num_attended_tokens_seen': '2.805e+07', 'entropy': '0.006787', 'mean_token_accuracy': '0.9979', 'epoch': '0.7886'}
+{'loss': '0.005526', 'grad_norm': '0.2832', 'learning_rate': '8.595e-07', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1489724, 'num_attended_tokens_seen': '2.815e+07', 'entropy': '0.0115', 'mean_token_accuracy': '0.9974', 'epoch': '0.7914'}
+{'loss': '0.005128', 'grad_norm': '0.1206', 'learning_rate': '7.627e-07', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1494894, 'num_attended_tokens_seen': '2.825e+07', 'entropy': '0.01028', 'mean_token_accuracy': '0.9973', 'epoch': '0.7942'}
+{'loss': '0.0081', 'grad_norm': '0.2354', 'learning_rate': '6.717e-07', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1500565, 'num_attended_tokens_seen': '2.834e+07', 'entropy': '0.01543', 'mean_token_accuracy': '0.9963', 'epoch': '0.797'}
+{'loss': '0.005021', 'grad_norm': '0.01459', 'learning_rate': '5.864e-07', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1505667, 'num_attended_tokens_seen': '2.844e+07', 'entropy': '0.01015', 'mean_token_accuracy': '0.9976', 'epoch': '0.7998'}
+{'loss': '0.00694', 'grad_norm': '0.0188', 'learning_rate': '5.068e-07', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1510885, 'num_attended_tokens_seen': '2.854e+07', 'entropy': '0.0109', 'mean_token_accuracy': '0.9973', 'epoch': '0.8026'}
+{'loss': '0.007529', 'grad_norm': '0.3008', 'learning_rate': '4.331e-07', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1515872, 'num_attended_tokens_seen': '2.864e+07', 'entropy': '0.01198', 'mean_token_accuracy': '0.9976', 'epoch': '0.8054'}
+{'loss': '0.007235', 'grad_norm': '0.3496', 'learning_rate': '3.651e-07', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1520936, 'num_attended_tokens_seen': '2.874e+07', 'entropy': '0.01567', 'mean_token_accuracy': '0.9968', 'epoch': '0.8082'}
+{'loss': '0.01261', 'grad_norm': '0.1758', 'learning_rate': '3.028e-07', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1527557, 'num_attended_tokens_seen': '2.883e+07', 'entropy': '0.02083', 'mean_token_accuracy': '0.9937', 'epoch': '0.811'}
+{'loss': '0.009852', 'grad_norm': '0.2988', 'learning_rate': '2.464e-07', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1532502, 'num_attended_tokens_seen': '2.894e+07', 'entropy': '0.0171', 'mean_token_accuracy': '0.9962', 'epoch': '0.8138'}
+{'loss': '0.004641', 'grad_norm': '0.0625', 'learning_rate': '1.958e-07', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1537661, 'num_attended_tokens_seen': '2.904e+07', 'entropy': '0.008123', 'mean_token_accuracy': '0.9977', 'epoch': '0.8166'}
+{'loss': '0.005324', 'grad_norm': '0.0001726', 'learning_rate': '1.51e-07', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1543178, 'num_attended_tokens_seen': '2.914e+07', 'entropy': '0.009919', 'mean_token_accuracy': '0.9971', 'epoch': '0.8194'}
+{'loss': '0.00856', 'grad_norm': '0.1426', 'learning_rate': '1.12e-07', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1548761, 'num_attended_tokens_seen': '2.924e+07', 'entropy': '0.01393', 'mean_token_accuracy': '0.9961', 'epoch': '0.8221'}
+{'loss': '0.002211', 'grad_norm': '0.1807', 'learning_rate': '7.877e-08', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1553434, 'num_attended_tokens_seen': '2.934e+07', 'entropy': '0.004591', 'mean_token_accuracy': '0.9994', 'epoch': '0.8249'}
+{'loss': '0.01562', 'grad_norm': '0.1543', 'learning_rate': '5.139e-08', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1559554, 'num_attended_tokens_seen': '2.944e+07', 'entropy': '0.02571', 'mean_token_accuracy': '0.9938', 'epoch': '0.8277'}
+{'loss': '0.008328', 'grad_norm': '0.06641', 'learning_rate': '2.983e-08', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1564494, 'num_attended_tokens_seen': '2.954e+07', 'entropy': '0.0134', 'mean_token_accuracy': '0.9968', 'epoch': '0.8305'}
+{'loss': '0.003831', 'grad_norm': '0.167', 'learning_rate': '1.41e-08', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1569479, 'num_attended_tokens_seen': '2.964e+07', 'entropy': '0.006958', 'mean_token_accuracy': '0.999', 'epoch': '0.8333'}
+{'loss': '0.009658', 'grad_norm': '0.3613', 'learning_rate': '4.196e-09', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1574979, 'num_attended_tokens_seen': '2.974e+07', 'entropy': '0.01825', 'mean_token_accuracy': '0.9949', 'epoch': '0.8361'}
+{'loss': '0.007813', 'grad_norm': '0.2295', 'learning_rate': '1.166e-10', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1580281, 'num_attended_tokens_seen': '2.984e+07', 'entropy': '0.01358', 'mean_token_accuracy': '0.9968', 'epoch': '0.8389'}
+[INFO|tokenization_utils_base.py:2154] 2026-12-08 18:22:27,394 >> tokenizer config file saved in /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-1500/tokenizer_config.json
+[INFO|processing_utils.py:1257] 2026-12-08 18:22:28,962 >> chat template saved in /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-1500/chat_template.jinja
+[INFO|processing_utils.py:1278] 2026-12-08 18:22:28,963 >> processor saved in /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-1500/processor_config.json
+12/08/2026 18:22:29 - INFO - halo.checkpoint.parallel.adapters - Saved PEFT adapters to /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-1500
+12/08/2026 18:22:29 - INFO - halo.checkpoint.parallel.sidecars - ✓ Persisted LR scheduler to /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-1500
+[INFO|trainer.py:2003] 2026-12-08 18:22:29,329 >>
+Training completed. Do not forget to share your model on huggingface.co/models =)
+{'train_runtime': '2782', 'train_samples_per_second': '8.627', 'train_steps_per_second': '0.539', 'train_loss': '0.01329', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1580281, 'epoch': '0.8389'}
+12/08/2026 18:22:29 - INFO - halo.entrypoints.script - SFT training completed successfully!
+/usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  _cpu_device_warning()
+2026-12-08 18:23:45,184 INFO Task: causal_lm, dtype: torch.bfloat16
+2026-12-08 18:23:45,269 INFO Merging /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-1500 (PeftType.LORA) into base model Qwen/Qwen3-VL-2B-Instruct...
+[INFO|configuration_utils.py:1037] 2026-12-08 18:23:45,670 >> loading configuration file config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3-VL-2B-Instruct/snapshots/89644892e4d85e24eaac8bacfd4f463576704203/config.json
+[INFO|configuration_utils.py:1109] 2026-12-08 18:23:45,680 >> Model config Qwen3VLConfig {
+  "architectures": [
+    "Qwen3VLForConditionalGeneration"
+  ],
+  "image_token_id": 151655,
+  "model_type": "qwen3_vl",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "bos_token_id": 151643,
+    "dtype": "bfloat16",
+    "eos_token_id": 151645,
+    "head_dim": 128,
+    "hidden_act": "silu",
+    "hidden_size": 2048,
+    "initializer_range": 0.02,
+    "intermediate_size": 6144,
+    "max_position_embeddings": 262144,
+    "model_type": "qwen3_vl_text",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 28,
+    "num_key_value_heads": 8,
+    "pad_token_id": null,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "mrope_interleaved": true,
+      "mrope_section": [
+        24,
+        20,
+        20
+      ],
+      "rope_theta": 5000000,
+      "rope_type": "default"
+    },
+    "tie_word_embeddings": true,
+    "use_cache": true,
+    "vocab_size": 151936
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "video_token_id": 151656,
+  "vision_config": {
+    "deepstack_visual_indexes": [
+      5,
+      11,
+      17
+    ],
+    "depth": 24,
+    "hidden_act": "gelu_pytorch_tanh",
+    "hidden_size": 1024,
+    "in_channels": 3,
+    "initializer_range": 0.02,
+    "intermediate_size": 4096,
+    "model_type": "qwen3_vl_vision",
+    "num_heads": 16,
+    "num_position_embeddings": 2304,
+    "out_hidden_size": 2048,
+    "patch_size": 16,
+    "rope_parameters": {
+      "rope_theta": 10000.0,
+      "rope_type": "axial"
+    },
+    "spatial_merge_size": 2,
+    "temporal_patch_size": 2
+  },
+  "vision_end_token_id": 151653,
+  "vision_start_token_id": 151652
+}
+[INFO|configuration_utils.py:1037] 2026-12-08 18:23:45,706 >> loading configuration file config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3-VL-2B-Instruct/snapshots/89644892e4d85e24eaac8bacfd4f463576704203/config.json
+[INFO|configuration_utils.py:1109] 2026-12-08 18:23:45,709 >> Model config Qwen3VLConfig {
+  "architectures": [
+    "Qwen3VLForConditionalGeneration"
+  ],
+  "dtype": "bfloat16",
+  "image_token_id": 151655,
+  "model_type": "qwen3_vl",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "bos_token_id": 151643,
+    "dtype": "bfloat16",
+    "eos_token_id": 151645,
+    "head_dim": 128,
+    "hidden_act": "silu",
+    "hidden_size": 2048,
+    "initializer_range": 0.02,
+    "intermediate_size": 6144,
+    "max_position_embeddings": 262144,
+    "model_type": "qwen3_vl_text",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 28,
+    "num_key_value_heads": 8,
+    "pad_token_id": null,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "mrope_interleaved": true,
+      "mrope_section": [
+        24,
+        20,
+        20
+      ],
+      "rope_theta": 5000000,
+      "rope_type": "default"
+    },
+    "tie_word_embeddings": true,
+    "use_cache": true,
+    "vocab_size": 151936
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "video_token_id": 151656,
+  "vision_config": {
+    "deepstack_visual_indexes": [
+      5,
+      11,
+      17
+    ],
+    "depth": 24,
+    "hidden_act": "gelu_pytorch_tanh",
+    "hidden_size": 1024,
+    "in_channels": 3,
+    "initializer_range": 0.02,
+    "intermediate_size": 4096,
+    "model_type": "qwen3_vl_vision",
+    "num_heads": 16,
+    "num_position_embeddings": 2304,
+    "out_hidden_size": 2048,
+    "patch_size": 16,
+    "rope_parameters": {
+      "rope_theta": 10000.0,
+      "rope_type": "axial"
+    },
+    "spatial_merge_size": 2,
+    "temporal_patch_size": 2
+  },
+  "vision_end_token_id": 151653,
+  "vision_start_token_id": 151652
+}
+[INFO|modeling_utils.py:764] 2026-12-08 18:23:45,859 >> loading weights file model.safetensors from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3-VL-2B-Instruct/snapshots/89644892e4d85e24eaac8bacfd4f463576704203/model.safetensors
+[INFO|configuration_utils.py:1154] 2026-12-08 18:23:45,861 >> Generate config GenerationConfig {
+  "output_attentions": false,
+  "output_hidden_states": false
+}
+[INFO|configuration_utils.py:1110] 2026-12-08 18:23:47,479 >> loading configuration file generation_config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3-VL-2B-Instruct/snapshots/89644892e4d85e24eaac8bacfd4f463576704203/generation_config.json
+[INFO|configuration_utils.py:1154] 2026-12-08 18:23:47,479 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "do_sample": true,
+  "eos_token_id": [
+    151645,
+    151643
+  ],
+  "pad_token_id": 151643,
+  "repetition_penalty": 1.0,
+  "temperature": 0.7,
+  "top_k": 20,
+  "top_p": 0.8
+}
+[INFO|processing_utils.py:1511] 2026-12-08 18:23:47,490 >> loading configuration file /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-1500/processor_config.json
+[INFO|processing_utils.py:1511] 2026-12-08 18:23:47,493 >> loading configuration file /mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-1500/processor_config.json
+[INFO|image_processing_base.py:358] 2026-12-08 18:23:47,494 >> loading configuration file None
+[INFO|image_processing_base.py:358] 2026-12-08 18:23:47,510 >> loading configuration file None
+[INFO|image_processing_base.py:401] 2026-12-08 18:23:47,510 >> Image processor Qwen2VLImageProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": true,
+  "do_rescale": true,
+  "do_resize": true,
+  "image_mean": [
+    0.5,
+    0.5
+  ],
+  "image_processor_type": "Qwen2VLImageProcessor",
+  "image_std": [
+    0.5,
+    0.5
+  ],
+  "merge_size": 2,
+  "patch_size": 16,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098,
+  "size": {
+    "longest_edge": 1310720,
+    "shortest_edge": 262144
+  },
+  "temporal_patch_size": 2
+}
+[INFO|configuration_utils.py:1109] 2026-12-08 18:23:47,511 >> Model config PreTrainedConfig {
+  "transformers_version": "5.24.1"
+}
+[INFO|video_processing_utils.py:423] 2026-12-08 18:23:48,693 >> loading configuration file None
+[INFO|video_processing_utils.py:423] 2026-12-08 18:23:48,697 >> loading configuration file None
+[INFO|video_processing_utils.py:466] 2026-12-08 18:23:48,698 >> Video processor Qwen3VLVideoProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": true,
+  "do_rescale": true,
+  "do_resize": true,
+  "do_sample_frames": true,
+  "fps": 2,
+  "image_mean": [
+    0.5,
+    0.5
+  ],
+  "image_std": [
+    0.5,
+    0.5
+  ],
+  "max_frames": 768,
+  "max_video_tokens": 768,
+  "merge_size": 2,
+  "min_frames": 4,
+  "patch_size": 16,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098,
+  "return_metadata": false,
+  "size": {
+    "longest_edge": 25165824,
+    "shortest_edge": 4096
+  },
+  "temporal_patch_size": 2,
+  "video_processor_type": "Qwen3VLVideoProcessor"
+}
+[INFO|processing_utils.py:1588] 2026-12-08 18:23:48,699 >> Processor Qwen3VLProcessor:
+- image_processor: Qwen2VLImageProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": true,
+  "do_rescale": true,
+  "do_resize": true,
+  "image_mean": [
+    0.5,
+    0.5
+  ],
+  "image_processor_type": "Qwen2VLImageProcessor",
+  "image_std": [
+    0.5,
+    0.5
+  ],
+  "merge_size": 2,
+  "patch_size": 16,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098,
+  "size": {
+    "longest_edge": 1310720,
+    "shortest_edge": 262144
+  },
+  "temporal_patch_size": 2
+}
+- tokenizer: Qwen2Tokenizer(name_or_path='/mnt/halo/checkpoints/synthetic-v4-r2/checkpoint-1500', vocab_size=151643, model_max_length=262144, padding_side='right', truncation_side='right', special_tokens={'eos_token': '<|im_end|>', 'pad_token': '<|endoftext|>'}, added_tokens_decoder={
+        151643: AddedToken("<|endoftext|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151644: AddedToken("<|im_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151645: AddedToken("<|im_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151646: AddedToken("<|object_ref_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151647: AddedToken("<|object_ref_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151648: AddedToken("<|box_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151649: AddedToken("<|box_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151650: AddedToken("<|quad_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151651: AddedToken("<|quad_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151652: AddedToken("<|vision_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151653: AddedToken("<|vision_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151654: AddedToken("<|vision_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151655: AddedToken("<|image_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151656: AddedToken("<|video_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151657: AddedToken("<tool_call>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151658: AddedToken("</tool_call>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151659: AddedToken("<|fim_prefix|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151660: AddedToken("<|fim_middle|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151661: AddedToken("<|fim_suffix|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151662: AddedToken("<|fim_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151663: AddedToken("<|repo_name|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151664: AddedToken("<|file_sep|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151665: AddedToken("<tool_response>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151666: AddedToken("</tool_response>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151667: AddedToken("<think>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151668: AddedToken("</think>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+})
+- video_processor: Qwen3VLVideoProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": true,
+  "do_rescale": true,
+  "do_resize": true,
+  "do_sample_frames": true,
+  "fps": 2,
+  "image_mean": [
+    0.5,
+    0.5
+  ],
+  "image_std": [
+    0.5,
+    0.5
+  ],
+  "max_frames": 768,
+  "max_video_tokens": 768,
+  "merge_size": 2,
+  "min_frames": 4,
+  "patch_size": 16,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098,
+  "return_metadata": false,
+  "size": {
+    "longest_edge": 25165824,
+    "shortest_edge": 4096
+  },
+  "temporal_patch_size": 2,
+  "video_processor_type": "Qwen3VLVideoProcessor"
+}
+{
+  "image_processor": {
+    "do_convert_rgb": true,
+    "do_normalize": true,
+    "do_rescale": true,
+    "do_resize": true,
+    "image_mean": [
+      0.5,
+      0.5
+    ],
+    "image_processor_type": "Qwen2VLImageProcessor",
+    "image_std": [
+      0.5,
+      0.5
+    ],
+    "merge_size": 2,
+    "patch_size": 16,
+    "resample": 3,
+    "rescale_factor": 0.00392156862745098,
+    "size": {
+      "longest_edge": 1310720,
+      "shortest_edge": 262144
+    },
+    "temporal_patch_size": 2
+  },
+  "processor_class": "Qwen3VLProcessor",
+  "video_processor": {
+    "do_convert_rgb": true,
+    "do_normalize": true,
+    "do_rescale": true,
+    "do_resize": true,
+    "do_sample_frames": true,
+    "fps": 2,
+    "image_mean": [
+      0.5,
+      0.5
+    ],
+    "image_std": [
+      0.5,
+      0.5
+    ],
+    "max_frames": 768,
+    "max_video_tokens": 768,
+    "merge_size": 2,
+    "min_frames": 4,
+    "patch_size": 16,
+    "resample": 3,
+    "rescale_factor": 0.00392156862745098,
+    "return_metadata": false,
+    "size": {
+      "longest_edge": 25165824,
+      "shortest_edge": 4096
+    },
+    "temporal_patch_size": 2,
+    "video_processor_type": "Qwen3VLVideoProcessor"
+  }
+}
+[INFO|image_processing_base.py:360] 2026-12-08 18:23:48,835 >> loading configuration file preprocessor_config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3-VL-2B-Instruct/snapshots/89644892e4d85e24eaac8bacfd4f463576704203/preprocessor_config.json
+[INFO|processing_utils.py:1513] 2026-12-08 18:23:49,542 >> loading configuration file processor_config.json from cache at None
+[INFO|image_processing_base.py:360] 2026-12-08 18:23:49,544 >> loading configuration file preprocessor_config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3-VL-2B-Instruct/snapshots/89644892e4d85e24eaac8bacfd4f463576704203/preprocessor_config.json
+[INFO|image_processing_base.py:360] 2026-12-08 18:23:49,545 >> loading configuration file preprocessor_config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3-VL-2B-Instruct/snapshots/89644892e4d85e24eaac8bacfd4f463576704203/preprocessor_config.json
+[INFO|image_processing_base.py:401] 2026-12-08 18:23:49,545 >> Image processor Qwen2VLImageProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": true,
+  "do_rescale": true,
+  "do_resize": true,
+  "image_mean": [
+    0.5,
+    0.5
+  ],
+  "image_processor_type": "Qwen2VLImageProcessor",
+  "image_std": [
+    0.5,
+    0.5
+  ],
+  "merge_size": 2,
+  "patch_size": 16,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098,
+  "size": {
+    "longest_edge": 16777216,
+    "shortest_edge": 65536
+  },
+  "temporal_patch_size": 2
+}
+[INFO|configuration_utils.py:1037] 2026-12-08 18:23:49,546 >> loading configuration file config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3-VL-2B-Instruct/snapshots/89644892e4d85e24eaac8bacfd4f463576704203/config.json
+[INFO|configuration_utils.py:1109] 2026-12-08 18:23:49,549 >> Model config Qwen3VLConfig {
+  "architectures": [
+    "Qwen3VLForConditionalGeneration"
+  ],
+  "image_token_id": 151655,
+  "model_type": "qwen3_vl",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "bos_token_id": 151643,
+    "dtype": "bfloat16",
+    "eos_token_id": 151645,
+    "head_dim": 128,
+    "hidden_act": "silu",
+    "hidden_size": 2048,
+    "initializer_range": 0.02,
+    "intermediate_size": 6144,
+    "max_position_embeddings": 262144,
+    "model_type": "qwen3_vl_text",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 28,
+    "num_key_value_heads": 8,
+    "pad_token_id": null,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "mrope_interleaved": true,
+      "mrope_section": [
+        24,
+        20,
+        20
+      ],
+      "rope_theta": 5000000,
+      "rope_type": "default"
+    },
+    "tie_word_embeddings": true,
+    "use_cache": true,
+    "vocab_size": 151936
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "video_token_id": 151656,
+  "vision_config": {
+    "deepstack_visual_indexes": [
+      5,
+      11,
+      17
+    ],
+    "depth": 24,
+    "hidden_act": "gelu_pytorch_tanh",
+    "hidden_size": 1024,
+    "in_channels": 3,
+    "initializer_range": 0.02,
+    "intermediate_size": 4096,
+    "model_type": "qwen3_vl_vision",
+    "num_heads": 16,
+    "num_position_embeddings": 2304,
+    "out_hidden_size": 2048,
+    "patch_size": 16,
+    "rope_parameters": {
+      "rope_theta": 10000.0,
+      "rope_type": "axial"
+    },
+    "spatial_merge_size": 2,
+    "temporal_patch_size": 2
+  },
+  "vision_end_token_id": 151653,
+  "vision_start_token_id": 151652
+}
+[INFO|video_processing_utils.py:425] 2026-12-08 18:23:50,090 >> loading configuration file video_preprocessor_config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3-VL-2B-Instruct/snapshots/89644892e4d85e24eaac8bacfd4f463576704203/video_preprocessor_config.json
+[INFO|video_processing_utils.py:425] 2026-12-08 18:23:50,091 >> loading configuration file video_preprocessor_config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3-VL-2B-Instruct/snapshots/89644892e4d85e24eaac8bacfd4f463576704203/video_preprocessor_config.json
+[INFO|video_processing_utils.py:466] 2026-12-08 18:23:50,091 >> Video processor Qwen3VLVideoProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": true,
+  "do_rescale": true,
+  "do_resize": true,
+  "do_sample_frames": true,
+  "fps": 2,
+  "image_mean": [
+    0.5,
+    0.5
+  ],
+  "image_std": [
+    0.5,
+    0.5
+  ],
+  "max_frames": 768,
+  "max_video_tokens": 768,
+  "merge_size": 2,
+  "min_frames": 4,
+  "patch_size": 16,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098,
+  "return_metadata": false,
+  "size": {
+    "longest_edge": 25165824,
+    "shortest_edge": 4096
+  },
+  "temporal_patch_size": 2,
+  "video_processor_type": "Qwen3VLVideoProcessor"
+}
+[INFO|processing_utils.py:1588] 2026-12-08 18:23:50,092 >> Processor Qwen3VLProcessor:
+- image_processor: Qwen2VLImageProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": true,
+  "do_rescale": true,
+  "do_resize": true,
+  "image_mean": [
+    0.5,
+    0.5
+  ],
+  "image_processor_type": "Qwen2VLImageProcessor",
+  "image_std": [
+    0.5,
+    0.5
+  ],
+  "merge_size": 2,
+  "patch_size": 16,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098,
+  "size": {
+    "longest_edge": 16777216,
+    "shortest_edge": 65536
+  },
+  "temporal_patch_size": 2
+}
+- tokenizer: Qwen2Tokenizer(name_or_path='Qwen/Qwen3-VL-2B-Instruct', vocab_size=151643, model_max_length=262144, padding_side='right', truncation_side='right', special_tokens={'eos_token': '<|im_end|>', 'pad_token': '<|endoftext|>'}, added_tokens_decoder={
+        151643: AddedToken("<|endoftext|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151644: AddedToken("<|im_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151645: AddedToken("<|im_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151646: AddedToken("<|object_ref_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151647: AddedToken("<|object_ref_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151648: AddedToken("<|box_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151649: AddedToken("<|box_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151650: AddedToken("<|quad_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151651: AddedToken("<|quad_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151652: AddedToken("<|vision_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151653: AddedToken("<|vision_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151654: AddedToken("<|vision_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151655: AddedToken("<|image_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151656: AddedToken("<|video_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151657: AddedToken("<tool_call>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151658: AddedToken("</tool_call>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151659: AddedToken("<|fim_prefix|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151660: AddedToken("<|fim_middle|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151661: AddedToken("<|fim_suffix|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151662: AddedToken("<|fim_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151663: AddedToken("<|repo_name|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151664: AddedToken("<|file_sep|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151665: AddedToken("<tool_response>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151666: AddedToken("</tool_response>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151667: AddedToken("<think>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151668: AddedToken("</think>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+})
+- video_processor: Qwen3VLVideoProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": true,
+  "do_rescale": true,
+  "do_resize": true,
+  "do_sample_frames": true,
+  "fps": 2,
+  "image_mean": [
+    0.5,
+    0.5
+  ],
+  "image_std": [
+    0.5,
+    0.5
+  ],
+  "max_frames": 768,
+  "max_video_tokens": 768,
+  "merge_size": 2,
+  "min_frames": 4,
+  "patch_size": 16,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098,
+  "return_metadata": false,
+  "size": {
+    "longest_edge": 25165824,
+    "shortest_edge": 4096
+  },
+  "temporal_patch_size": 2,
+  "video_processor_type": "Qwen3VLVideoProcessor"
+}
+{
+  "image_processor": {
+    "do_convert_rgb": true,
+    "do_normalize": true,
+    "do_rescale": true,
+    "do_resize": true,
+    "image_mean": [
+      0.5,
+      0.5
+    ],
+    "image_processor_type": "Qwen2VLImageProcessor",
+    "image_std": [
+      0.5,
+      0.5
+    ],
+    "merge_size": 2,
+    "patch_size": 16,
+    "resample": 3,
+    "rescale_factor": 0.00392156862745098,
+    "size": {
+      "longest_edge": 16777216,
+      "shortest_edge": 65536
+    },
+    "temporal_patch_size": 2
+  },
+  "processor_class": "Qwen3VLProcessor",
+  "video_processor": {
+    "do_convert_rgb": true,
+    "do_normalize": true,
+    "do_rescale": true,
+    "do_resize": true,
+    "do_sample_frames": true,
+    "fps": 2,
+    "image_mean": [
+      0.5,
+      0.5
+    ],
+    "image_std": [
+      0.5,
+      0.5
+    ],
+    "max_frames": 768,
+    "max_video_tokens": 768,
+    "merge_size": 2,
+    "min_frames": 4,
+    "patch_size": 16,
+    "resample": 3,
+    "rescale_factor": 0.00392156862745098,
+    "return_metadata": false,
+    "size": {
+      "longest_edge": 25165824,
+      "shortest_edge": 4096
+    },
+    "temporal_patch_size": 2,
+    "video_processor_type": "Qwen3VLVideoProcessor"
+  }
+}
+2026-12-08 18:23:50,324 WARNING Failed to load CPU gemm_4bit_forward from kernels-community: No module named 'kernels'. Please make sure you already `pip install kernels` and the kernels >= 0.11.1
+2026-12-08 18:23:56,221 INFO Saving merged model to /mnt/halo/checkpoints/synthetic-v4-r2-merged...
+[INFO|configuration_utils.py:786] 2026-12-08 18:23:56,273 >> Configuration saved in /mnt/halo/checkpoints/synthetic-v4-r2-merged/config.json
+[INFO|configuration_utils.py:941] 2026-12-08 18:23:56,278 >> Configuration saved in /mnt/halo/checkpoints/synthetic-v4-r2-merged/generation_config.json
+[INFO|modeling_utils.py:3639] 2026-12-08 18:23:59,058 >> Model weights saved in /mnt/halo/checkpoints/synthetic-v4-r2-merged/model.safetensors
+[INFO|tokenization_utils_base.py:3417] 2026-12-08 18:23:59,065 >> chat template saved in /mnt/halo/checkpoints/synthetic-v4-r2-merged/chat_template.jinja
+[INFO|tokenization_utils_base.py:2154] 2026-12-08 18:23:59,065 >> tokenizer config file saved in /mnt/halo/checkpoints/synthetic-v4-r2-merged/tokenizer_config.json
+[INFO|processing_utils.py:1257] 2026-12-08 18:23:59,134 >> chat template saved in /mnt/halo/checkpoints/synthetic-v4-r2-merged/chat_template.jinja
+[INFO|processing_utils.py:1278] 2026-12-08 18:23:59,136 >> processor saved in /mnt/halo/checkpoints/synthetic-v4-r2-merged/processor_config.json
+2026-12-08 18:24:00,376 INFO Merged model saved to: /mnt/halo/checkpoints/synthetic-v4-r2-merged
+2026-12-08 18:24:00,376 INFO Total parameters: 2,127,532,032
+Stopping app - local entrypoint completed.
+✓ App completed. View run at
+https://modal.com/apps/tomdacatto/main/ap-dhaorcehdUJnwyEzmNMwJx

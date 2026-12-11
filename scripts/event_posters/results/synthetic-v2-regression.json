@@ -1,0 +1,1 @@
+{"model": "/mnt/halo/checkpoints/synthetic-v2-merged", "textvqa": 0.806, "vqav2": 0.8, "mmlu": 0.486, "gsm8k": 0.815, "json_replies": 0}

@@ -1,0 +1,5 @@
+Written on 2026-12-05, before regression.py had answered any question with any model.
+
+synthetic-v2 passes the regression check only if, on each of textvqa, vqav2, mmlu and gsm8k, its score
+is at most 0.03 (three points) below the untrained Qwen3-VL-2B-Instruct's on the same questions.
+A set that fails is reported, and the model is not called final until that is fixed.

@@ -1,0 +1,4 @@
+synthetic-v5 verdict (selection_rule_v5.txt, seed 200): NOT adopted, synthetic-v3 stays.
+Conditions 1-5 held. Condition 6 failed: gsm8k_fresh 0.7962 against the 0.7973 needed (v3 0.7873), so by the rule it is a tie and the incumbent stays.
+Reported only: v5 invents more on varied posters (0.0246 vs 0.0027) and artwork (0.0293 vs 0.0069) than v3.
+Full numbers: synthetic-v5-pipeline.json.

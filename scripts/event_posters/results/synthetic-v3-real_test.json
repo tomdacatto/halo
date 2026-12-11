@@ -1,0 +1,1 @@
+{"model": "/mnt/halo/checkpoints/synthetic-v3-merged", "data": "/mnt/halo/data/event_posters/real_test.parquet", "posters": 19, "field_accuracy": 0.9298, "whole_poster_accuracy": 0.7368, "per_field": {"title": 0.8947, "date": 1.0, "start_time": 0.9474, "venue": 0.9474, "address": 0.8421, "price": 0.9474}, "invented_rate_on_absent_fields": 0.0833, "unreadable_replies": 0}

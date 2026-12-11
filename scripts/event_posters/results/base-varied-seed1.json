@@ -1,0 +1,1 @@
+{"model": "Qwen/Qwen3-VL-2B-Instruct", "data": "eval varied seed 1", "posters": 500, "field_accuracy": 0.76, "whole_poster_accuracy": 0.186, "per_field": {"title": 0.716, "date": 0.656, "start_time": 0.914, "venue": 0.88, "address": 0.896, "price": 0.498}, "invented_rate_on_absent_fields": 0.6035, "unreadable_replies": 0, "photos_only": 0.756}

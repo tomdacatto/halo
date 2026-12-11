@@ -1,0 +1,56 @@
+# SFT — Qwen3-VL-2B LoRA on synthetic event posters: read a poster, reply with its details as JSON.
+# Data: scripts/event_posters/generate.py --split train. The vision tower stays frozen.
+# Launch: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python scripts/training/sft.py <this config>
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3-VL-2B-Instruct
+attn_implementation: sdpa
+
+# --- Dataset ---
+dataset:
+- TomDaCat/event-posters-train:events
+conversation_field: texts
+images_field: images
+assistant_message_template: "<|im_start|>assistant\n"
+
+# --- Image size and sequence budget ---
+# The same pixel bounds scripts/event_posters/score.py uses; at most 1280 image tokens a row.
+min_pixels: 262144
+max_pixels: 1310720
+max_length: 2048
+
+# --- LoRA (text layers only) ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Training ---
+seed: 42
+per_device_train_batch_size: 8
+gradient_accumulation_steps: 1
+num_train_epochs: 1.0
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 0.03
+
+# --- Output ---
+output_dir: checkpoints/qwen3-vl-2b-event-posters-lora
+save_steps: 200
+save_total_limit: 2
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 5
+logging_first_step: true
+report_to: none
+
+# --- Data ---
+dataloader_num_workers: 4
+remove_unused_columns: false
+
+# --- Tokens ---
+pad_token: <|endoftext|>
+eos_token: <|im_end|>

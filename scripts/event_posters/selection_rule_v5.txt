@@ -1,0 +1,25 @@
+Written on 2026-12-08, before synthetic-v5 was trained and before any model was scored on seed 200.
+
+synthetic-v5: synthetic-v3's exact three training files (20,000 event posters, 2,000 notices, 20,000
+varied posters, on volume halo-runs) plus replay_train.parquet (2,086 rows: the untrained model's own
+answers to GSM8K, TextVQA and VQAv2 train questions). The same recipe as synthetic-v3 otherwise: batch
+16, 1,500 steps, seed 42, learning rate 1e-4. Replay is the only change, so the run shows whether replay
+alone fixes the GSM8K loss and whether it alone causes the start times synthetic-v4 made up.
+
+Seed 100 was used to study synthetic-v4's mistakes, so the choice is made on a fresh seed, 200, with
+synthetic-v3 scored on the same sets. synthetic-v5 replaces synthetic-v3 only if all of these hold:
+1. Event posters (score.py --seed 200 --n 500): field_accuracy at least synthetic-v3's minus 0.002, and
+   invented_rate_on_absent_fields at most 0.005. The failure watched for is a start time given for a
+   poster that prints none.
+2. Notices (--notices --seed 200 --n 200): invented_rate_on_absent_fields at most 0.005.
+3. Varied posters (--varied --seed 200 --n 500): field_accuracy at least synthetic-v3's minus 0.003.
+4. Artwork posters (--art --seed 200 --n 500): field_accuracy at least synthetic-v3's minus 0.003.
+5. General skills (regression.py): on textvqa, vqav2, mmlu and gsm8k_fresh each, at most 0.03 below the
+   untrained model on the same questions (the committed base-regression*.json).
+6. Better than synthetic-v3: gsm8k_fresh at least 0.7973, one point (about 11 of 1,119 questions) above
+   synthetic-v3's 0.7873. Rules 1 to 4 only ask that the posters do not get worse; this is the gain that
+   justifies the switch, since the GSM8K loss is synthetic-v3's weak spot. A model that passes 1 to 5
+   and misses 6 ties synthetic-v3 and is not adopted.
+
+Not used to choose, only reported: eval seeds 0-2, the 19 real test posters and the AI-made sets. Nothing
+in this rule or in synthetic-v5's data came from the real test posters.

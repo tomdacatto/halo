@@ -1,0 +1,1 @@
+{"model": "Qwen/Qwen3-VL-2B-Instruct", "textvqa": 0.8127, "vqav2": 0.7967, "mmlu": 0.498, "gsm8k": 0.85, "json_replies": 0}

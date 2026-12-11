@@ -1,0 +1,16 @@
+Written on 2026-12-05, before synthetic-v2 was trained or any model was scored on the notices.
+
+synthetic-v1: trained on 20,000 event posters.
+synthetic-v2: the same settings, with 2,000 notices that are not events added (generate.py --notices).
+
+synthetic-v2 replaces synthetic-v1 only if all three hold, with score.py:
+1. Events (--seed 100 --n 500): field_accuracy is at least 0.9933. synthetic-v1 has 0.9963.
+2. Events (the same run): invented_rate_on_absent_fields is at most 0.005. synthetic-v1 has 0.0.
+3. Notices (--notices --seed 100 --n 200): invented_rate_on_absent_fields is at most half of
+   synthetic-v1's on the same 200.
+Otherwise synthetic-v1 stays.
+
+Not used to choose, only reported afterwards: eval seeds 0-2, the 19 real posters and the two sets of
+AI-made images. The training notices (rent, hiring, price lists) were chosen because synthetic-v1 failed
+on a rent notice and a hiring sign made with microsoft/mai-image-2.7-flash, so that set is no longer an
+unseen test. The eval notices also hold for-sale and lost-property notices, which training never shows.

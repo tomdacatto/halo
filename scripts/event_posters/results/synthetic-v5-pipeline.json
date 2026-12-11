@@ -1,0 +1,244 @@
+{
+ "saved-start": "done",
+ "synthetic-v3-seed200": {
+  "model": "/mnt/halo/checkpoints/synthetic-v3-merged",
+  "data": "eval seed 200",
+  "posters": 500,
+  "field_accuracy": 0.9993,
+  "whole_poster_accuracy": 0.996,
+  "per_field": {
+   "title": 1.0,
+   "date": 1.0,
+   "start_time": 1.0,
+   "venue": 1.0,
+   "address": 0.998,
+   "price": 0.998
+  },
+  "invented_rate_on_absent_fields": 0.0,
+  "unreadable_replies": 0,
+  "photos_only": 0.9989
+ },
+ "synthetic-v3-notices200": {
+  "model": "/mnt/halo/checkpoints/synthetic-v3-merged",
+  "data": "eval notices seed 200",
+  "posters": 200,
+  "field_accuracy": 0.9942,
+  "whole_poster_accuracy": 0.98,
+  "per_field": {
+   "title": 1.0,
+   "date": 1.0,
+   "start_time": 1.0,
+   "venue": 0.995,
+   "address": 0.99,
+   "price": 0.98
+  },
+  "invented_rate_on_absent_fields": 0.007,
+  "unreadable_replies": 0,
+  "photos_only": 0.9973
+ },
+ "synthetic-v3-varied200": {
+  "model": "/mnt/halo/checkpoints/synthetic-v3-merged",
+  "data": "eval varied seed 200",
+  "posters": 500,
+  "field_accuracy": 0.992,
+  "whole_poster_accuracy": 0.956,
+  "per_field": {
+   "title": 0.994,
+   "date": 0.998,
+   "start_time": 1.0,
+   "venue": 0.996,
+   "address": 0.982,
+   "price": 0.982
+  },
+  "invented_rate_on_absent_fields": 0.0027,
+  "unreadable_replies": 0,
+  "photos_only": 0.9911
+ },
+ "synthetic-v3-art200": {
+  "model": "/mnt/halo/checkpoints/synthetic-v3-merged",
+  "data": "eval art seed 200",
+  "posters": 500,
+  "field_accuracy": 0.9857,
+  "whole_poster_accuracy": 0.932,
+  "per_field": {
+   "title": 0.974,
+   "date": 0.998,
+   "start_time": 0.996,
+   "venue": 0.982,
+   "address": 0.974,
+   "price": 0.99
+  },
+  "invented_rate_on_absent_fields": 0.0069,
+  "unreadable_replies": 0,
+  "photos_only": 0.9846
+ },
+ "merge": "done",
+ "synthetic-v5-seed200": {
+  "model": "/mnt/halo/checkpoints/synthetic-v5-merged",
+  "data": "eval seed 200",
+  "posters": 500,
+  "field_accuracy": 0.9993,
+  "whole_poster_accuracy": 0.996,
+  "per_field": {
+   "title": 1.0,
+   "date": 1.0,
+   "start_time": 1.0,
+   "venue": 1.0,
+   "address": 0.998,
+   "price": 0.998
+  },
+  "invented_rate_on_absent_fields": 0.0,
+  "unreadable_replies": 0,
+  "photos_only": 0.9989
+ },
+ "synthetic-v5-notices200": {
+  "model": "/mnt/halo/checkpoints/synthetic-v5-merged",
+  "data": "eval notices seed 200",
+  "posters": 200,
+  "field_accuracy": 0.9967,
+  "whole_poster_accuracy": 0.99,
+  "per_field": {
+   "title": 0.995,
+   "date": 1.0,
+   "start_time": 1.0,
+   "venue": 0.995,
+   "address": 0.995,
+   "price": 0.995
+  },
+  "invented_rate_on_absent_fields": 0.003,
+  "unreadable_replies": 0,
+  "photos_only": 0.9986
+ },
+ "synthetic-v5-varied200": {
+  "model": "/mnt/halo/checkpoints/synthetic-v5-merged",
+  "data": "eval varied seed 200",
+  "posters": 500,
+  "field_accuracy": 0.992,
+  "whole_poster_accuracy": 0.952,
+  "per_field": {
+   "title": 1.0,
+   "date": 1.0,
+   "start_time": 0.998,
+   "venue": 0.988,
+   "address": 0.992,
+   "price": 0.974
+  },
+  "invented_rate_on_absent_fields": 0.0246,
+  "unreadable_replies": 0,
+  "photos_only": 0.9916
+ },
+ "synthetic-v5-art200": {
+  "model": "/mnt/halo/checkpoints/synthetic-v5-merged",
+  "data": "eval art seed 200",
+  "posters": 500,
+  "field_accuracy": 0.9827,
+  "whole_poster_accuracy": 0.912,
+  "per_field": {
+   "title": 0.97,
+   "date": 1.0,
+   "start_time": 0.998,
+   "venue": 0.976,
+   "address": 0.972,
+   "price": 0.98
+  },
+  "invented_rate_on_absent_fields": 0.0293,
+  "unreadable_replies": 0,
+  "photos_only": 0.9797
+ },
+ "synthetic-v5-seed0": {
+  "model": "/mnt/halo/checkpoints/synthetic-v5-merged",
+  "data": "eval seed 0",
+  "posters": 500,
+  "field_accuracy": 0.997,
+  "whole_poster_accuracy": 0.982,
+  "per_field": {
+   "title": 1.0,
+   "date": 1.0,
+   "start_time": 0.998,
+   "venue": 0.986,
+   "address": 0.998,
+   "price": 1.0
+  },
+  "invented_rate_on_absent_fields": 0.0038,
+  "unreadable_replies": 0,
+  "photos_only": 0.9973
+ },
+ "synthetic-v5-seed1": {
+  "model": "/mnt/halo/checkpoints/synthetic-v5-merged",
+  "data": "eval seed 1",
+  "posters": 500,
+  "field_accuracy": 0.9957,
+  "whole_poster_accuracy": 0.974,
+  "per_field": {
+   "title": 0.998,
+   "date": 1.0,
+   "start_time": 1.0,
+   "venue": 0.99,
+   "address": 0.99,
+   "price": 0.996
+  },
+  "invented_rate_on_absent_fields": 0.0,
+  "unreadable_replies": 0,
+  "photos_only": 0.9951
+ },
+ "synthetic-v5-seed2": {
+  "model": "/mnt/halo/checkpoints/synthetic-v5-merged",
+  "data": "eval seed 2",
+  "posters": 500,
+  "field_accuracy": 0.9967,
+  "whole_poster_accuracy": 0.98,
+  "per_field": {
+   "title": 1.0,
+   "date": 1.0,
+   "start_time": 1.0,
+   "venue": 0.99,
+   "address": 0.992,
+   "price": 0.998
+  },
+  "invented_rate_on_absent_fields": 0.0036,
+  "unreadable_replies": 0,
+  "photos_only": 0.9967
+ },
+ "synthetic-v5-real_test": {
+  "model": "/mnt/halo/checkpoints/synthetic-v5-merged",
+  "data": "/mnt/halo/data/event_posters/real_test.parquet",
+  "posters": 19,
+  "field_accuracy": 0.9386,
+  "whole_poster_accuracy": 0.7368,
+  "per_field": {
+   "title": 0.9474,
+   "date": 1.0,
+   "start_time": 1.0,
+   "venue": 0.8947,
+   "address": 0.8421,
+   "price": 0.9474
+  },
+  "invented_rate_on_absent_fields": 0.0833,
+  "unreadable_replies": 0
+ },
+ "synthetic-v5-regression": {
+  "model": "/mnt/halo/checkpoints/synthetic-v5-merged",
+  "textvqa": 0.824,
+  "vqav2": 0.796,
+  "mmlu": 0.496,
+  "gsm8k": 0.83,
+  "json_replies": 0
+ },
+ "synthetic-v5-regression-fresh": {
+  "model": "/mnt/halo/checkpoints/synthetic-v5-merged",
+  "gsm8k_fresh": 0.7962,
+  "json_replies": 0
+ },
+ "verdict": {
+  "conditions": {
+   "1 event posters": true,
+   "2 notices": true,
+   "3 varied": true,
+   "4 artwork": true,
+   "5 general skills": true,
+   "6 better at maths": false
+  },
+  "winner": "synthetic-v3"
+ },
+ "saved-end": "done"
+}

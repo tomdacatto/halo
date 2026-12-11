@@ -1,0 +1,14 @@
+synthetic-v4 is rejected under selection_rule_v4.txt. synthetic-v3 is kept.
+
+Failed:
+- Rule 1: details made up on event posters, seed 100, 0.0149 (limit 0.005; synthetic-v3 0.0). Seeds 0-2
+  show 0.0072 to 0.0176. Most are a start time on a poster that prints none.
+- Rule 4: artwork posters, seed 100, field_accuracy 0.9880 against synthetic-v3's 0.9893. Passing needed a
+  third fewer wrong fields, or 0.995.
+Passed: rule 2 (notices 0.004), rule 3 (varied 0.9910 against 0.9897), rule 5 (textvqa +0.06, vqav2 -0.14,
+mmlu +0.2, gsm8k_fresh -1.25 points against the untrained model; synthetic-v3 had -2.86 on the last).
+
+Reported only: the 19 real test posters, 0.9035 against synthetic-v3's 0.9298.
+
+The synthetic-v4-* files here come from the checkpoint synthetic-v4-r2. A first run stopped at step 861 of
+1,500, when the computer that launched it went to sleep, and was thrown away.

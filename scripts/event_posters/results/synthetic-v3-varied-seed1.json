@@ -1,0 +1,1 @@
+{"model": "/mnt/halo/checkpoints/synthetic-v3-merged", "data": "eval varied seed 1", "posters": 500, "field_accuracy": 0.9933, "whole_poster_accuracy": 0.966, "per_field": {"title": 0.994, "date": 1.0, "start_time": 1.0, "venue": 0.994, "address": 0.988, "price": 0.984}, "invented_rate_on_absent_fields": 0.0, "unreadable_replies": 0, "photos_only": 0.992}

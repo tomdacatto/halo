@@ -1,0 +1,18 @@
+Written on 2026-12-05, before synthetic-v3 was trained or any model was scored on the varied posters.
+
+synthetic-v3: synthetic-v2's data plus 20,000 varied posters (generate.py --varied), at batch 16 for
+1,500 steps. It replaces synthetic-v2 only if all of these hold:
+1. Event posters (score.py --seed 100 --n 500): field_accuracy at least 0.9940 (synthetic-v2: 0.9970),
+   and invented_rate_on_absent_fields at most 0.005.
+2. Notices (--notices --seed 100 --n 200): invented_rate_on_absent_fields at most 0.005.
+3. Varied posters (--varied --seed 100 --n 500): its share of wrong fields is at most two thirds of
+   synthetic-v2's.
+4. General skills (regression.py): on textvqa, vqav2, mmlu and gsm8k_fresh each, at most 0.03 below the
+   untrained model on the same questions. gsm8k_fresh is every GSM8K test question outside the 200 that
+   judged synthetic-v2, so no version can pass on a lucky draw of those 200. The 200 are still run and
+   reported, and synthetic-v2's fail on them stands.
+
+Not used to choose, only reported: eval seeds 0-2, the real posters and the AI-made sets. The varied
+features come from synthetic-v2's mistakes on the 17 real training posters; the extra subtitle, the
+venue and address on one line and the stall price also from its mistakes on the two AI-made sets, which
+are therefore not unseen tests of those features. The 19 real test posters were not consulted.

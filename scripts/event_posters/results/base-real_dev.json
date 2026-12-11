@@ -1,0 +1,1 @@
+{"model": "Qwen/Qwen3-VL-2B-Instruct", "data": "/mnt/halo/data/event_posters/real_dev.parquet", "posters": 17, "field_accuracy": 0.5392, "whole_poster_accuracy": 0.0, "per_field": {"title": 0.8235, "date": 0.4118, "start_time": 0.2941, "venue": 0.8824, "address": 0.7059, "price": 0.1176}, "invented_rate_on_absent_fields": 0.9697, "unreadable_replies": 0}
