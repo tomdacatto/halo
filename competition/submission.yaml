@@ -128,7 +128,7 @@ finetune:
   generated_with: []    # synthetic-v3's rows are rendered by code with exact labels; no model made them
   eval_command: "python scripts/event_posters/score.py --model TomDaCat/qwen3-vl-2b-event-posters --seed 0 --n 500"   # judges vary --seed; --data <parquet> scores the 19 real posters
   eval_data: "Rendered on the fly from scripts/event_posters/generate.py's eval split (a seed names a fixed set); real test posters listed in scripts/event_posters/real_posters.jsonl (split test), built by scripts/event_posters/real.py; the 19 real posters as parquet: https://huggingface.co/datasets/TomDaCat/event-posters-real"
-  post: ""
+  post: "https://x.com/TomDaCat/status/2132122046960418905"
 
 # ------------------------------------------------------------------------------------------------------------
 # 6. Best-use tracks                                                               (anything in partner_tracks)
