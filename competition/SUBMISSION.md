@@ -41,7 +41,10 @@ The headline in the manifest is field accuracy on rendered eval posters, the mea
 ## How to reproduce
 
 ```bash
+# trained model
 python scripts/event_posters/score.py --model TomDaCat/qwen3-vl-2b-event-posters --seed 0 --n 500 --font-cache /tmp/event_posters_fonts
+# untrained base model, for the "before" numbers
+python scripts/event_posters/score.py --model Qwen/Qwen3-VL-2B-Instruct --seed 0 --n 500 --font-cache /tmp/event_posters_fonts
 ```
 
 It needs one GPU and downloads the model and the OFL fonts. The scores above ran on a Modal L4 through `scripts/event_posters/modal_score.py`; this command takes about 6 minutes on one H100 with an empty cache. Training is `python scripts/training/sft.py examples/sft/qwen3/qwen3-vl-2b-event-posters-varied-lora.yaml` in the Halo image on one H100, and reads the public dataset TomDaCat/event-posters-train. `scripts/event_posters/modal_train.py` renders the data and trains on Modal.
