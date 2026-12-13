@@ -7,11 +7,16 @@
 # are. Section 7 also says which submission is judged.
 #
 # You submit by pushing your final code, with this file filled in, to your public fork before the cutoff,
-# Dec 10, 11:59 PM CET. Pull requests are not submissions, and nothing replies when you push. The judges
+# Dec 13, 11:59 PM PT (Dec 14, 7:59 AM UTC). Pull requests are not submissions, and nothing replies when you push. The judges
 # rerun and measure your submission after the cutoff.
 #
 # Nothing checks this file before then. Keep to the fields below and to the type of each value: a key this
 # file does not have (outside `extra`), a quoted number or a YAML error makes the whole file unreadable.
+#
+# DRAFT NOTES (delete this block before committing):
+# - Written for synthetic-v3, the final model. Every number below is read from
+#   scripts/event_posters/results/*.json. synthetic-v4 was rejected by selection_rule_v4.txt.
+# - Lines marked "# PENDING:" hold a value nobody has yet; null or "" keeps the file parseable.
 
 schema: 1
 
@@ -28,13 +33,13 @@ track: "ft-hf"
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
-partner_tracks: []
+partner_tracks: ["modal"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "Qwen3-VL-2B LoRA that reads a photo of an event poster into JSON, trained with Halo on synthetic posters"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "A LoRA fine-tune of Qwen/Qwen3-VL-2B-Instruct, trained with Halo's SFT script on one H100 on Modal, that reads a photo of an event poster and replies with one JSON object: title, date, start_time, venue, address and price, with null for anything the poster does not show. The training data is rendered by scripts/event_posters/generate.py with exact labels: plain event posters, notices that are not events, and posters with features taken from mistakes on real ones. The eval split uses fonts, names, places, layouts and backgrounds that training never uses. On 19 real posters from Wikimedia Commons that no choice was made on, field accuracy went from 0.5351 to 0.9298, and the untrained model invents a value for most fields a poster leaves out, where the trained one rarely does. The code adds no change to Halo itself: a recipe in examples/sft/qwen3/ and the data, scoring and Modal scripts in scripts/event_posters/."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -54,11 +59,11 @@ base_commit: "f872dce7b4711790923f7981f4140d48be60b4d3"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
+  command: "python scripts/event_posters/score.py --model TomDaCat/qwen3-vl-2b-event-posters --seed 0 --n 500 --font-cache /tmp/event_posters_fonts"
+  config: ""        # score.py takes no config; the training recipe is finetune.recipe
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  hardware: "H100"
+  minutes: 6         # measured: 303 s from a clean download on the Halo 1.3.0 image, model download included
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -68,18 +73,31 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "field accuracy on rendered eval posters (score.py), mean of eval seeds 0, 1 and 2"
+  unit: "share of the six fields exactly right, 0 to 1"
+  baseline: 0.8535  # Qwen/Qwen3-VL-2B-Instruct: 0.856, 0.8437, 0.8607
+  value: 0.9965     # synthetic-v3: 0.9987, 0.9947, 0.996
+  repeats: 3
+  seed: 42
+  conditions: "Greedy decoding, max 200 new tokens, bf16, sdpa, image pixels 262144 to 1310720, batch 8, scored on one Modal L4 with transformers 5.24.1; run.command re-run on an H100 in the Halo 1.3.0 image from the public branch gave the same 0.9987 on seed 0. 500 posters per eval seed, rendered from generate.py's eval split (fonts, names, places, layouts and backgrounds training never uses). Eval seeds 0-2 and the 19 real test posters were never used to choose a model; seed 100 was the selection set. Training: LoRA r 32, alpha 64 on the language layers, vision tower frozen, batch 16, 1500 steps, learning rate 1e-4 cosine, seed 42, 42,000 rows, one H100, Halo 1.3.0 image."
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:
+    - {label: "19 real test posters (Wikimedia Commons), field accuracy", baseline: 0.5351, value: 0.9298}
+    - {label: "19 real test posters, posters with every field right", baseline: 0, value: 14}
+    - {label: "19 real test posters, share of absent fields given an invented value", baseline: 0.9167, value: 0.0833}
+    - {label: "rendered event posters, eval seed 0, field accuracy", baseline: 0.856, value: 0.9987}
+    - {label: "rendered event posters, eval seed 1, field accuracy", baseline: 0.8437, value: 0.9947}
+    - {label: "rendered event posters, eval seed 2, field accuracy", baseline: 0.8607, value: 0.996}
+    - {label: "varied posters, eval seeds 0-2 mean, field accuracy", baseline: 0.7558, value: 0.9922}
+    - {label: "notices that are not events, eval seeds 0-2 mean, share of absent fields given an invented value", baseline: 0.818, value: 0.0043}
+    - {label: "general skills, TextVQA 500 validation questions", baseline: 0.8127, value: 0.8053}
+    - {label: "general skills, VQAv2 500 validation questions", baseline: 0.7967, value: 0.7967}
+    - {label: "general skills, MMLU 500 test questions", baseline: 0.498, value: 0.51}
+    - {label: "general skills, GSM8K 200 test questions", baseline: 0.85, value: 0.845}
+    - {label: "general skills, GSM8K 1119 other test questions (gsm8k_fresh)", baseline: 0.8159, value: 0.7873}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -102,17 +120,15 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
-                        # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
-                        # about what you fine-tuned with Halo, with a link to your writeup
+  checkpoint: "https://huggingface.co/TomDaCat/qwen3-vl-2b-event-posters"
+  recipe: "examples/sft/qwen3/qwen3-vl-2b-event-posters-varied-lora.yaml"
+  command: "python scripts/training/sft.py examples/sft/qwen3/qwen3-vl-2b-event-posters-varied-lora.yaml"   # inside public.ecr.aws/whitecircle/halo:hopper-1.3.0 on one H100
+  dataset: "https://huggingface.co/datasets/TomDaCat/event-posters-train"
+  dataset_code: "scripts/event_posters/generate.py"
+  generated_with: []    # synthetic-v3's rows are rendered by code with exact labels; no model made them
+  eval_command: "python scripts/event_posters/score.py --model TomDaCat/qwen3-vl-2b-event-posters --seed 0 --n 500"   # judges vary --seed; --data <parquet> scores the 19 real posters
+  eval_data: "Rendered on the fly from scripts/event_posters/generate.py's eval split (a seed names a fixed set); real test posters listed in scripts/event_posters/real_posters.jsonl (split test), built by scripts/event_posters/real.py; the 19 real posters as parquet: https://huggingface.co/datasets/TomDaCat/event-posters-real"
+  post: ""              # PENDING: https://x.com/<you>/status/<number>
 
 # ------------------------------------------------------------------------------------------------------------
 # 6. Best-use tracks                                                               (anything in partner_tracks)
@@ -120,9 +136,9 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
-  video: ""
+  used: "Modal ran every GPU and data job: rendering the training posters on CPU containers, Halo SFT training of each version on one H100 in the public Halo 1.3.0 image, merging the adapters, painting poster artwork with FLUX.2-klein-4B on one H100, and every score and general-skills check on one L4 per set, in parallel. The whole project used $43.77 of Modal credit, $25.73 of it on H100 and $9.37 on L4."
+  url: ""           # PENDING: the demo site address (Lovable)
+  video: ""         # PENDING: optional video
 
 # ------------------------------------------------------------------------------------------------------------
 # 7. Which submission is judged, and the rest                                                   (every track)
@@ -149,17 +165,18 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
-                    # without signing in. Required with final_review: true. Keep it online until results
-                    # are out. Cover: what you did and why, method, results, how to
-                    # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
-                    # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
-# Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
-# model and GPU type. If you measured with a reference row, also name it as `reference_row`.
-# Every value under `extra` is a quoted string.
+builds_on: []
+writeup: ""         # PENDING: Lovable or HF Space address, public without sign-in
+artifacts:
+  - "scripts/event_posters/results"
+  - "scripts/event_posters/selection_rule.txt"
+  - "scripts/event_posters/selection_rule_v3.txt"
+  - "scripts/event_posters/selection_rule_v4.txt"
+  - "scripts/event_posters/selection_rule_v5.txt"
+  - "scripts/event_posters/regression_rule.txt"
+agents:
+  - {name: "Claude Code", model: "Claude Sonnet 5.5"}
+  - {name: "Claude Code", model: "Claude Opus 5.5"}
+notes: "Code, recipes, scripts and these documents were written with Claude Code, an AI coding agent. The labels of the 36 real posters were read off the images by Claude before any model was scored on them. Each selection rule was committed before the model it judges was trained. Two small extra test sets are AI-made images (10 from microsoft/mai-image-2.7-flash, 9 made with ChatGPT); some training features were chosen from mistakes on them, so they are not unseen tests, and their scores stay out of the repository. A fourth version, synthetic-v4, added posters over FLUX.2-klein-4B artwork, the 17 real training posters and replay rows, and failed selection_rule_v4.txt: on eval seed 100 it gave an invented value for 0.0149 of absent fields (limit 0.005, synthetic-v3 0.0), and on artwork posters it scored 0.988 against synthetic-v3's 0.9893. Its replay rows held the fresh GSM8K drop to 1.25 points (0.8034 against 0.8159). Its results are in scripts/event_posters/results/synthetic-v4-*.json. A fifth, synthetic-v5, added only the replay rows to synthetic-v3's data and missed selection_rule_v5.txt by one condition (GSM8K fresh 0.7962 where 0.7973 was needed), so synthetic-v3 stays. score.py does not exist at base_commit: the base side of this post-training entry is the same command with --model Qwen/Qwen3-VL-2B-Instruct. After the data was published, the training recipe was changed to read it from the Hub; the submitted weights were trained on the same files from the training machine's storage."
+limitations: "Rendered eval posters come from the same generator as training, with held-out fonts, names, places and layouts, so they measure less than real posters do. The real test set is 19 posters, mostly posters of the US Federal Theatre Project and the WPA, scored once with greedy decoding. synthetic-v3 is 2.86 points below the untrained model on 1119 fresh GSM8K questions (0.7873 against 0.8159), inside the 3-point limit set before training; synthetic-v2 failed that limit on the 200-question GSM8K set. Only English posters and EUR, USD and GBP prices were trained."
 extra: {model: "Qwen/Qwen3-VL-2B-Instruct"}  # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
